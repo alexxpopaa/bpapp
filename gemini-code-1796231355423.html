@@ -1,0 +1,270 @@
+<!DOCTYPE html>
+<html lang="ro" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>BEACH, PLEASE! × PULSE AI — Festival Copilot (Before, During & After)</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Space+Grotesk:wght@600;700&family=Syne:wght@700;800&display=swap" rel="stylesheet">
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            obsidian: '#050505',
+            surface: '#0D0D12',
+            card: '#16161D',
+            lime: '#E2FF00',
+            coral: '#FF4D00',
+            magenta: '#FF2E63',
+            muted: '#A1A1AA'
+          },
+          fontFamily: {
+            display: ['Syne', 'Space Grotesk', 'sans-serif'],
+            heading: ['Space Grotesk', 'sans-serif'],
+            sans: ['Inter', 'sans-serif']
+          }
+        }
+      }
+    }
+  </script>
+  <style>
+    body {
+      background-color: #050505;
+      color: #FFFFFF;
+      font-family: 'Inter', sans-serif;
+      overflow-x: hidden;
+    }
+    .font-display {
+      font-family: 'Syne', 'Space Grotesk', sans-serif;
+      letter-spacing: -0.03em;
+    }
+    .font-heading {
+      font-family: 'Space Grotesk', sans-serif;
+      letter-spacing: -0.02em;
+    }
+    .glass-card {
+      background: #16161D;
+      border: 1px solid rgba(255, 255, 255, 0.1);
+    }
+    .glass-card-hover {
+      transition: all 0.25s ease;
+    }
+    .glass-card-hover:hover {
+      border-color: rgba(226, 255, 0, 0.45);
+      transform: translateY(-2px);
+    }
+    .hero-glow {
+      background: radial-gradient(circle at 50% 0%, rgba(226, 255, 0, 0.14) 0%, rgba(255, 77, 0, 0.06) 35%, rgba(5, 5, 5, 0) 70%);
+    }
+    .phone-frame {
+      box-shadow: 0 0 0 10px #1e1e26, 0 0 0 12px rgba(255,255,255,0.12), 0 30px 70px rgba(0,0,0,0.85), 0 0 50px rgba(226, 255, 0, 0.12);
+    }
+    .phone-scroll::-webkit-scrollbar {
+      width: 4px;
+    }
+    .phone-scroll::-webkit-scrollbar-track {
+      background: transparent;
+    }
+    .phone-scroll::-webkit-scrollbar-thumb {
+      background: rgba(255, 255, 255, 0.18);
+      border-radius: 9999px;
+    }
+    input[type=range] {
+      -webkit-appearance: none;
+      background: transparent;
+    }
+    input[type=range]::-webkit-slider-runnable-track {
+      height: 8px;
+      border-radius: 999px;
+      background: #24242E;
+    }
+    input[type=range]::-webkit-slider-thumb {
+      -webkit-appearance: none;
+      height: 22px;
+      width: 22px;
+      border-radius: 50%;
+      background: #E2FF00;
+      cursor: pointer;
+      margin-top: -7px;
+      box-shadow: 0 0 15px rgba(226, 255, 0, 0.6);
+    }
+    @keyframes pulseFast {
+      0%, 100% { opacity: 1; transform: scale(1); }
+      50% { opacity: 0.7; transform: scale(0.98); }
+    }
+    .animate-flash {
+      animation: pulseFast 1.8s infinite ease-in-out;
+    }
+  </style>
+</head>
+<body class="antialiased selection:bg-lime selection:text-black">
+
+  <!-- NAVBAR -->
+  <header class="fixed top-0 inset-x-0 z-50 bg-obsidian/85 backdrop-blur-md border-b border-white/10">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-16 flex items-center justify-between">
+      <a href="#" class="flex items-center gap-2.5">
+        <span class="font-display font-extrabold text-lg sm:text-xl tracking-tight uppercase text-white">
+          BEACH, PLEASE! <span class="text-lime">× PULSE AI</span>
+        </span>
+      </a>
+
+      <nav class="hidden md:flex items-center gap-8 text-sm font-medium text-muted">
+        <a href="#probleme" class="hover:text-white transition">Probleme din teren</a>
+        <a href="#simulator" class="hover:text-white transition">Simulator App</a>
+        <a href="#impact-b2b" class="hover:text-white transition">Impact Organizator</a>
+      </nav>
+
+      <a href="#simulator" class="inline-flex items-center gap-2 bg-lime text-black font-heading font-bold text-xs sm:text-sm uppercase px-5 py-2.5 rounded-full hover:brightness-110 transition shadow-[0_0_20px_rgba(226,255,0,0.3)]">
+        <span class="w-2 h-2 rounded-full bg-black animate-ping"></span>
+        Testează Demo-ul Live
+      </a>
+    </div>
+  </header>
+
+  <!-- HERO SECTION -->
+  <section class="relative pt-28 pb-20 sm:pt-36 sm:pb-28 hero-glow border-b border-white/10">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
+      <!-- Live Status Badge -->
+      <div class="inline-flex items-center gap-2.5 px-4 py-1.5 rounded-full bg-card border border-white/15 mb-6">
+        <span class="relative flex h-2.5 w-2.5">
+          <span class="animate-ping absolute inline-flex h-full w-full rounded-full bg-coral opacity-75"></span>
+          <span class="relative inline-flex rounded-full h-2.5 w-2.5 bg-coral"></span>
+        </span>
+        <span class="text-[11px] sm:text-xs font-heading font-bold tracking-wider uppercase text-white">
+          LIVE AT NIBIRU • COSTINEȘTI &nbsp;|&nbsp; <span class="text-lime">UPGRADE APLICAȚIE OFICIALĂ</span>
+        </span>
+      </div>
+
+      <p class="text-xs sm:text-sm font-heading font-bold uppercase tracking-[0.2em] text-lime mb-3">
+        BEFORE • DURING • AFTER
+      </p>
+
+      <h1 class="font-display font-extrabold text-4xl sm:text-6xl lg:text-7xl uppercase text-white max-w-5xl mx-auto leading-[1.03] mb-6">
+        DIN GHID DE FESTIVAL ÎN <span class="text-lime">EXPERIENȚĂ MEMORABILĂ.</span>
+      </h1>
+
+      <p class="text-base sm:text-xl text-muted max-w-3xl mx-auto leading-relaxed mb-10">
+        Eliminăm cozile de la top-up și baruri, transformăm pauzele dintre artiști în momente virale tip <strong class="text-white">BeReal</strong> și generăm conținut <strong class="text-white">UGC gratuit</strong> pentru organizatori — totul integrat nativ în aplicația existentă Beach, Please!.
+      </p>
+
+      <div class="flex flex-col sm:flex-row items-center justify-center gap-4 mb-16">
+        <a href="#simulator" class="w-full sm:w-auto inline-flex items-center justify-center gap-2 bg-lime text-black font-heading font-bold uppercase text-sm px-8 py-4 rounded-full hover:brightness-110 transition shadow-[0_0_30px_rgba(226,255,0,0.35)]">
+          Deschide Simulatorul Aplicației
+          <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M19 9l-7 7-7-7"/></svg>
+        </a>
+        <a href="#impact-b2b" class="w-full sm:w-auto inline-flex items-center justify-center gap-2 bg-card text-white border border-white/15 font-heading font-bold uppercase text-sm px-8 py-4 rounded-full hover:border-lime/50 transition">
+          Vezi Impactul Financiar B2B
+        </a>
+      </div>
+
+      <!-- Key Metrics Bar -->
+      <div class="grid grid-cols-1 sm:grid-cols-3 gap-4 max-w-4xl mx-auto">
+        <div class="glass-card rounded-2xl p-5 text-center">
+          <div class="font-display font-extrabold text-3xl sm:text-4xl text-lime mb-1">150.000+</div>
+          <div class="text-xs uppercase tracking-wider text-muted font-medium">Participanți pe ediție la Nibiru</div>
+        </div>
+        <div class="glass-card rounded-2xl p-5 text-center">
+          <div class="font-display font-extrabold text-3xl sm:text-4xl text-white mb-1">0 SECUNDE</div>
+          <div class="text-xs uppercase tracking-wider text-muted font-medium">Timp pierdut la cozi prin redirecționare AI</div>
+        </div>
+        <div class="glass-card rounded-2xl p-5 text-center">
+          <div class="font-display font-extrabold text-3xl sm:text-4xl text-coral mb-1">100% NATIV</div>
+          <div class="text-xs uppercase tracking-wider text-muted font-medium">Integrat în aplicația existentă (fără app nou)</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- SECTION 1: PROBLEME REALE DIN TEREN -->
+  <section id="probleme" class="py-20 sm:py-24 bg-surface border-b border-white/10">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="max-w-3xl mb-14">
+        <span class="text-xs font-heading font-bold uppercase tracking-widest text-coral block mb-2">01 • REALITATEA DIN TEREN</span>
+        <h2 class="font-display font-extrabold text-3xl sm:text-5xl uppercase text-white mb-4">
+          DE CE ARE NEVOIE APLICAȚIA DE ACEST UPGRADE?
+        </h2>
+        <p class="text-muted text-base sm:text-lg">
+          Aplicația actuală acoperă baza (lineup, hartă, portofel digital), dar în mijlocul a 150.000 de oameni apar trei blocaje care afectează atât fanii, cât și încasările festivalului.
+        </p>
+      </div>
+
+      <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+        <!-- Card 1 -->
+        <div class="glass-card glass-card-hover rounded-3xl p-7 flex flex-col justify-between">
+          <div>
+            <div class="w-12 h-12 rounded-2xl bg-coral/15 border border-coral/30 flex items-center justify-center text-coral mb-6">
+              <svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z"/></svg>
+            </div>
+            <span class="text-xs font-heading font-bold uppercase tracking-wider text-coral">BLOCAJ OPERAȚIONAL</span>
+            <h3 class="font-heading font-bold text-xl text-white mt-1 mb-3">1. Blocajul la Top-Up Online</h3>
+            <p class="text-muted text-sm leading-relaxed">
+              Participanții își încarcă bani online din aplicație, dar tot sunt nevoiți să stea la cozi la punctele fizice pentru validarea și sincronizarea soldului pe brățară.
+            </p>
+          </div>
+          <div class="mt-6 pt-4 border-t border-white/10 text-xs text-lime font-semibold">
+            Soluție AI: Rutare în timp real spre punctele de validare cu 0 așteptare
+          </div>
+        </div>
+
+        <!-- Card 2 -->
+        <div class="glass-card glass-card-hover rounded-3xl p-7 flex flex-col justify-between">
+          <div>
+            <div class="w-12 h-12 rounded-2xl bg-lime/15 border border-lime/30 flex items-center justify-center text-lime mb-6">
+              <svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M13 10V3L4 14h7v7l9-11h-7z"/></svg>
+            </div>
+            <span class="text-xs font-heading font-bold uppercase tracking-wider text-lime">PIERDERE DE VÂNZĂRI</span>
+            <h3 class="font-heading font-bold text-xl text-white mt-1 mb-3">2. Aglomerația de la Barurile Principale</h3>
+            <p class="text-muted text-sm leading-relaxed">
+              În pauzele dintre headlinerii de la <strong class="text-white">Mainstage</strong>, barurile adiacente se blochează complet, în timp ce barurile dinspre <strong class="text-white">Essence</strong> sau zona de Nord rămân libere.
+            </p>
+          </div>
+          <div class="mt-6 pt-4 border-t border-white/10 text-xs text-lime font-semibold">
+            Soluție AI: Reduceri dinamice flash la barurile libere pentru echilibrarea fluxului
+          </div>
+        </div>
+
+        <!-- Card 3 -->
+        <div class="glass-card glass-card-hover rounded-3xl p-7 flex flex-col justify-between">
+          <div>
+            <div class="w-12 h-12 rounded-2xl bg-magenta/15 border border-magenta/30 flex items-center justify-center text-magenta mb-6">
+              <svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M3 9a2 2 0 012-2h.93a2 2 0 001.664-.89l.812-1.22A2 2 0 0110.07 4h3.86a2 2 0 011.664.89l.812 1.22A2 0 0018.07 7H19a2 2 0 012 2v9a2 2 0 01-2 2H5a2 2 0 01-2-2V9z"/><path stroke-linecap="round" stroke-linejoin="round" d="M15 13a3 3 0 11-6 0 3 3 0 016 0z"/></svg>
+            </div>
+            <span class="text-xs font-heading font-bold uppercase tracking-wider text-magenta">ATENȚIE & CONȚINUT UGC</span>
+            <h3 class="font-heading font-bold text-xl text-white mt-1 mb-3">3. Pauze Moarte & Nevoie de UGC</h3>
+            <p class="text-muted text-sm leading-relaxed">
+              Între show-uri atenția publicului scade, iar organizatorii și sponsorii au nevoie continuă de fotografii reale din public și expunere organică pe TikTok & Instagram.
+            </p>
+          </div>
+          <div class="mt-6 pt-4 border-t border-white/10 text-xs text-lime font-semibold">
+            Soluție AI: Provocări foto surpriză tip BeReal cu premii instant
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- SECTION 2: SIMULATOR INTERACTIV AL APLICAȚIEI -->
+  <section id="simulator" class="py-20 sm:py-28 bg-obsidian border-b border-white/10">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="text-center max-w-3xl mx-auto mb-14">
+        <span class="text-xs font-heading font-bold uppercase tracking-widest text-lime block mb-2">02 • DEMO INTERACTIV LIVE</span>
+        <h2 class="font-display font-extrabold text-3xl sm:text-5xl uppercase text-white mb-4">
+          TESTEAZĂ NOUA EXPERIENȚĂ DIN APLICAȚIE
+        </h2>
+        <p class="text-muted text-base sm:text-lg">
+          Apasă pe cele 4 tab-uri din interiorul telefonului pentru a testa funcționalitățile în timp real. Panoul din dreapta îți explică impactul fiecărui modul.
+        </p>
+      </div>
+
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-10 items-start">
+        
+        <!-- LEFT/CENTER: IPHONE MOCKUP -->
+        <div class="lg:col-span-5 flex justify-center">
+          <div class="w-[360px] sm:w-[385px] h-[760px] bg-[#0B0B0F] rounded-[46px] phone-frame flex flex-col overflow-hidden relative">
+            
+            <!-- Notch / Dynamic Island -->
+            <div class="pt-3 pb-2 px-6 flex items-center justify-between text-[11px] font-semibold text-white/80 bg-[#0B0B0F]">
+              <span>22:4
