@@ -3,15 +3,23 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>BEACH, PLEASE! × PULSE AI — Festival Copilot (Before, During & After)</title>
+  <title>BEACH, PLEASE! × PULSE AI — Next-Gen Festival Experience</title>
+  <!-- Tailwind CSS CDN -->
   <script src="https://cdn.tailwindcss.com"></script>
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Space+Grotesk:wght@600;700&family=Syne:wght@700;800&display=swap" rel="stylesheet">
+  <!-- Google Fonts: Syne, Space Grotesk & Inter -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Space+Grotesk:wght@600;700&family=Syne:wght@700;800&display=swap" rel="stylesheet" />
+
   <script>
     tailwind.config = {
       theme: {
         extend: {
+          fontFamily: {
+            display: ['Syne', 'Space Grotesk', 'sans-serif'],
+            grotesk: ['Space Grotesk', 'sans-serif'],
+            sans: ['Inter', 'sans-serif'],
+          },
           colors: {
             obsidian: '#050505',
             surface: '#0D0D12',
@@ -19,592 +27,568 @@
             lime: '#E2FF00',
             coral: '#FF4D00',
             magenta: '#FF2E63',
-            muted: '#A1A1AA'
           },
-          fontFamily: {
-            display: ['Syne', 'Space Grotesk', 'sans-serif'],
-            heading: ['Space Grotesk', 'sans-serif'],
-            sans: ['Inter', 'sans-serif']
+          animation: {
+            'pulse-fast': 'pulse 1.5s cubic-bezier(0.4, 0, 0.6, 1) infinite',
+            'glow': 'glow 3s ease-in-out infinite alternate',
+          },
+          keyframes: {
+            glow: {
+              '0%': { boxShadow: '0 0 20px rgba(226, 255, 0, 0.15)' },
+              '100%': { boxShadow: '0 0 38px rgba(226, 255, 0, 0.35)' },
+            }
           }
         }
       }
-    }
+    };
   </script>
+
   <style>
+    /* Custom scrollbar & festival visual styling */
     body {
       background-color: #050505;
       color: #FFFFFF;
-      font-family: 'Inter', sans-serif;
       overflow-x: hidden;
     }
-    .font-display {
-      font-family: 'Syne', 'Space Grotesk', sans-serif;
-      letter-spacing: -0.03em;
+
+    .bg-grid-pattern {
+      background-image: linear-gradient(to right, rgba(255, 255, 255, 0.04) 1px, transparent 1px),
+                        linear-gradient(to bottom, rgba(255, 255, 255, 0.04) 1px, transparent 1px);
+      background-size: 40px 40px;
     }
-    .font-heading {
-      font-family: 'Space Grotesk', sans-serif;
-      letter-spacing: -0.02em;
-    }
+
     .glass-card {
-      background: #16161D;
+      background: rgba(22, 22, 29, 0.85);
+      backdrop-filter: blur(14px);
       border: 1px solid rgba(255, 255, 255, 0.1);
     }
-    .glass-card-hover {
-      transition: all 0.25s ease;
-    }
-    .glass-card-hover:hover {
-      border-color: rgba(226, 255, 0, 0.45);
-      transform: translateY(-2px);
-    }
-    .hero-glow {
-      background: radial-gradient(circle at 50% 0%, rgba(226, 255, 0, 0.14) 0%, rgba(255, 77, 0, 0.06) 35%, rgba(5, 5, 5, 0) 70%);
-    }
+
     .phone-frame {
-      box-shadow: 0 0 0 10px #1e1e26, 0 0 0 12px rgba(255,255,255,0.12), 0 30px 70px rgba(0,0,0,0.85), 0 0 50px rgba(226, 255, 0, 0.12);
+      box-shadow: 0 25px 70px -15px rgba(0, 0, 0, 0.9),
+                  0 0 0 1px rgba(255, 255, 255, 0.14),
+                  0 0 50px rgba(226, 255, 0, 0.08);
     }
-    /* Custom scrollbar inside phone */
-    .phone-scroll::-webkit-scrollbar {
-      width: 4px;
+
+    /* Hide scrollbar inside phone screen for realistic mobile feel */
+    .no-scrollbar::-webkit-scrollbar {
+      display: none;
     }
-    .phone-scroll::-webkit-scrollbar-track {
-      background: transparent;
+    .no-scrollbar {
+      -ms-overflow-style: none;
+      scrollbar-width: none;
     }
-    .phone-scroll::-webkit-scrollbar-thumb {
-      background: rgba(255, 255, 255, 0.18);
-      border-radius: 9999px;
-    }
-    /* Custom range slider */
-    input[type=range] {
+
+    /* Custom range slider for B2B Impact Calculator */
+    input[type="range"].bp-slider {
       -webkit-appearance: none;
-      background: transparent;
-    }
-    input[type=range]::-webkit-slider-runnable-track {
+      appearance: none;
+      background: rgba(255, 255, 255, 0.12);
       height: 8px;
       border-radius: 999px;
-      background: #24242E;
+      outline: none;
     }
-    input[type=range]::-webkit-slider-thumb {
+    input[type="range"].bp-slider::-webkit-slider-thumb {
       -webkit-appearance: none;
-      height: 22px;
-      width: 22px;
+      appearance: none;
+      width: 24px;
+      height: 24px;
       border-radius: 50%;
       background: #E2FF00;
       cursor: pointer;
-      margin-top: -7px;
-      box-shadow: 0 0 15px rgba(226, 255, 0, 0.6);
+      border: 3px solid #050505;
+      box-shadow: 0 0 14px rgba(226, 255, 0, 0.7);
+      transition: transform 0.15s ease;
     }
-    @keyframes pulseFast {
-      0%, 100% { opacity: 1; transform: scale(1); }
-      50% { opacity: 0.7; transform: scale(0.98); }
-    }
-    .animate-flash {
-      animation: pulseFast 1.8s infinite ease-in-out;
+    input[type="range"].bp-slider::-webkit-slider-thumb:hover {
+      transform: scale(1.12);
     }
   </style>
 </head>
-<body class="antialiased selection:bg-lime selection:text-black">
+<body class="font-sans antialiased selection:bg-lime selection:text-obsidian">
 
-  <!-- NAVBAR -->
-  <header class="fixed top-0 inset-x-0 z-50 bg-obsidian/85 backdrop-blur-md border-b border-white/10">
-    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-16 flex items-center justify-between">
-      <a href="#" class="flex items-center gap-2.5">
-        <span class="font-display font-extrabold text-lg sm:text-xl tracking-tight uppercase text-white">
-          BEACH, PLEASE! <span class="text-lime">× PULSE AI</span>
+  <!-- ==================== A. NAVBAR ==================== -->
+  <header class="fixed top-0 inset-x-0 z-50 bg-obsidian/80 backdrop-blur-xl border-b border-white/10">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-16 sm:h-20 flex items-center justify-between">
+      <!-- Brand Logo -->
+      <a href="#" class="flex items-center gap-2.5 group">
+        <span class="inline-flex items-center justify-center w-8 h-8 rounded-full bg-lime text-obsidian font-display font-extrabold text-sm tracking-tighter group-hover:scale-105 transition-transform">
+          BP
+        </span>
+        <span class="font-display font-extrabold text-base sm:text-lg tracking-tight uppercase">
+          BEACH, PLEASE! <span class="text-lime">×</span> <span class="font-grotesk text-white/90">PULSE AI</span>
         </span>
       </a>
 
-      <nav class="hidden md:flex items-center gap-8 text-sm font-medium text-muted">
-        <a href="#probleme" class="hover:text-white transition">Probleme din teren</a>
-        <a href="#simulator" class="hover:text-white transition">Simulator App</a>
-        <a href="#impact-b2b" class="hover:text-white transition">Impact Organizator</a>
+      <!-- Desktop Navigation Links -->
+      <nav class="hidden md:flex items-center gap-8 text-sm font-medium text-zinc-400">
+        <a href="#probleme" class="hover:text-white transition-colors">Probleme din teren</a>
+        <a href="#simulator" class="hover:text-white transition-colors">Simulator App</a>
+        <a href="#impact-b2b" class="hover:text-white transition-colors">Impact Organizator</a>
       </nav>
 
-      <a href="#simulator" class="inline-flex items-center gap-2 bg-lime text-black font-heading font-bold text-xs sm:text-sm uppercase px-5 py-2.5 rounded-full hover:brightness-110 transition shadow-[0_0_20px_rgba(226,255,0,0.3)]">
-        <span class="w-2 h-2 rounded-full bg-black animate-ping"></span>
+      <!-- CTA Pill Button -->
+      <a href="#simulator" class="inline-flex items-center gap-2 bg-lime hover:bg-[#d2ed00] text-obsidian font-grotesk font-bold text-xs sm:text-sm uppercase tracking-wider px-4 sm:px-6 py-2.5 rounded-full transition-all shadow-[0_0_20px_rgba(226,255,0,0.25)] hover:shadow-[0_0_30px_rgba(226,255,0,0.45)]">
+        <span class="w-2 h-2 rounded-full bg-obsidian animate-ping"></span>
         Testează Demo-ul Live
       </a>
     </div>
   </header>
 
-  <!-- HERO SECTION -->
-  <section class="relative pt-28 pb-20 sm:pt-36 sm:pb-28 hero-glow border-b border-white/10">
-    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
-      <!-- Live Status Badge -->
-      <div class="inline-flex items-center gap-2.5 px-4 py-1.5 rounded-full bg-card border border-white/15 mb-6">
-        <span class="relative flex h-2.5 w-2.5">
-          <span class="animate-ping absolute inline-flex h-full w-full rounded-full bg-coral opacity-75"></span>
-          <span class="relative inline-flex rounded-full h-2.5 w-2.5 bg-coral"></span>
+  <!-- ==================== HERO SECTION ==================== -->
+  <section class="relative pt-28 pb-20 sm:pt-36 sm:pb-28 bg-grid-pattern overflow-hidden">
+    <!-- Ambient Glow Effects -->
+    <div class="pointer-events-none absolute -top-24 left-1/2 -translate-x-1/2 w-[600px] h-[320px] bg-lime/15 blur-[130px] rounded-full"></div>
+    <div class="pointer-events-none absolute top-44 -right-32 w-[420px] h-[420px] bg-coral/15 blur-[140px] rounded-full"></div>
+
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10 text-center">
+      <!-- Live Status & Upgrade Badge -->
+      <div class="inline-flex flex-wrap items-center justify-center gap-2 px-4 py-1.5 rounded-full bg-card border border-white/15 mb-6">
+        <span class="inline-flex items-center gap-1.5 text-[11px] font-grotesk font-bold uppercase tracking-widest text-coral">
+          <span class="w-2 h-2 rounded-full bg-coral animate-pulse"></span>
+          LIVE AT NIBIRU • COSTINEȘTI
         </span>
-        <span class="text-[11px] sm:text-xs font-heading font-bold tracking-wider uppercase text-white">
-          LIVE AT NIBIRU • COSTINEȘTI &nbsp;|&nbsp; <span class="text-lime">UPGRADE APLICAȚIE OFICIALĂ</span>
+        <span class="text-white/20">|</span>
+        <span class="text-[11px] font-grotesk font-semibold uppercase tracking-widest text-lime">
+          UPGRADE PENTRU APLICAȚIA OFICIALĂ • BEFORE / DURING / AFTER
         </span>
       </div>
 
-      <p class="text-xs sm:text-sm font-heading font-bold uppercase tracking-[0.2em] text-lime mb-3">
-        BEFORE • DURING • AFTER
-      </p>
-
-      <h1 class="font-display font-extrabold text-4xl sm:text-6xl lg:text-7xl uppercase text-white max-w-5xl mx-auto leading-[1.03] mb-6">
-        DIN GHID DE FESTIVAL ÎN <span class="text-lime">EXPERIENȚĂ MEMORABILĂ.</span>
+      <!-- Main Hero Headline -->
+      <h1 class="font-display font-extrabold text-4xl sm:text-6xl lg:text-7xl uppercase tracking-tight leading-[1.03] max-w-5xl mx-auto mb-6">
+        DIN GHID DE FESTIVAL ÎN <span class="text-transparent bg-clip-text bg-gradient-to-r from-lime via-[#f4ff81] to-coral">EXPERIENȚĂ MEMORABILĂ.</span>
       </h1>
 
-      <p class="text-base sm:text-xl text-muted max-w-3xl mx-auto leading-relaxed mb-10">
-        Eliminăm cozile de la top-up și baruri, transformăm pauzele dintre artiști în momente virale tip <strong class="text-white">BeReal</strong> și generăm conținut <strong class="text-white">UGC gratuit</strong> pentru organizatori — totul integrat nativ în aplicația existentă Beach, Please!.
+      <!-- Subtitle -->
+      <p class="text-zinc-400 text-base sm:text-xl max-w-3xl mx-auto leading-relaxed mb-10">
+        Eliminăm cozile de la top-up și baruri, transformăm pauzele dintre artiști în momente virale tip <strong class="text-white">BeReal</strong> și generăm conținut <strong class="text-white">UGC gratuit</strong> pentru organizatori — totul integrat nativ în aplicația <span class="text-lime font-semibold">Beach, Please!</span>
       </p>
 
+      <!-- Hero Action Buttons -->
       <div class="flex flex-col sm:flex-row items-center justify-center gap-4 mb-16">
-        <a href="#simulator" class="w-full sm:w-auto inline-flex items-center justify-center gap-2 bg-lime text-black font-heading font-bold uppercase text-sm px-8 py-4 rounded-full hover:brightness-110 transition shadow-[0_0_30px_rgba(226,255,0,0.35)]">
-          Deschide Simulatorul Aplicației
-          <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M19 9l-7 7-7-7"/></svg>
+        <a href="#simulator" class="w-full sm:w-auto inline-flex items-center justify-center gap-2.5 bg-lime hover:bg-[#d4ef00] text-obsidian font-grotesk font-bold uppercase tracking-wider text-sm px-8 py-4 rounded-full transition-all animate-glow">
+          <span>Deschide Simulatorul App</span>
+          <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M13 7l5 5m0 0l-5 5m5-5H6"/></svg>
         </a>
-        <a href="#impact-b2b" class="w-full sm:w-auto inline-flex items-center justify-center gap-2 bg-card text-white border border-white/15 font-heading font-bold uppercase text-sm px-8 py-4 rounded-full hover:border-lime/50 transition">
-          Vezi Impactul Financiar B2B
+        <a href="#impact-b2b" class="w-full sm:w-auto inline-flex items-center justify-center gap-2 bg-card hover:bg-white/10 text-white border border-white/15 font-grotesk font-bold uppercase tracking-wider text-sm px-8 py-4 rounded-full transition-all">
+          <span>Calculează Impactul B2B</span>
         </a>
       </div>
 
       <!-- Key Metrics Bar -->
       <div class="grid grid-cols-1 sm:grid-cols-3 gap-4 max-w-4xl mx-auto">
         <div class="glass-card rounded-2xl p-5 text-center">
-          <div class="font-display font-extrabold text-3xl sm:text-4xl text-lime mb-1">150.000+</div>
-          <div class="text-xs uppercase tracking-wider text-muted font-medium">Participanți pe ediție la Nibiru</div>
+          <div class="font-display font-extrabold text-2xl sm:text-3xl text-lime">150.000+</div>
+          <div class="text-xs sm:text-sm text-zinc-400 mt-1 uppercase tracking-wider font-grotesk">Participanți conectați în timp real</div>
         </div>
         <div class="glass-card rounded-2xl p-5 text-center">
-          <div class="font-display font-extrabold text-3xl sm:text-4xl text-white mb-1">0 SECUNDE</div>
-          <div class="text-xs uppercase tracking-wider text-muted font-medium">Timp pierdut la cozi prin redirecționare AI</div>
+          <div class="font-display font-extrabold text-2xl sm:text-3xl text-white">0 SECUNDE</div>
+          <div class="text-xs sm:text-sm text-zinc-400 mt-1 uppercase tracking-wider font-grotesk">Timp pierdut la cozi evitate cu AI</div>
         </div>
         <div class="glass-card rounded-2xl p-5 text-center">
-          <div class="font-display font-extrabold text-3xl sm:text-4xl text-coral mb-1">100% NATIV</div>
-          <div class="text-xs uppercase tracking-wider text-muted font-medium">Integrat în aplicația existentă (fără app nou)</div>
+          <div class="font-display font-extrabold text-2xl sm:text-3xl text-coral">100% INTEGRAT</div>
+          <div class="text-xs sm:text-sm text-zinc-400 mt-1 uppercase tracking-wider font-grotesk">Direct în aplicația existentă BP</div>
         </div>
       </div>
     </div>
   </section>
 
-  <!-- SECTION 1: PROBLEME REALE DIN TEREN -->
-  <section id="probleme" class="py-20 sm:py-24 bg-surface border-b border-white/10">
+  <!-- ==================== B. SECȚIUNEA 1 – PROBLEME REALE DIN TEREN ==================== -->
+  <section id="probleme" class="py-20 sm:py-24 bg-surface border-y border-white/10">
     <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-      <div class="max-w-3xl mb-14">
-        <span class="text-xs font-heading font-bold uppercase tracking-widest text-coral block mb-2">01 • REALITATEA DIN TEREN</span>
-        <h2 class="font-display font-extrabold text-3xl sm:text-5xl uppercase text-white mb-4">
-          DE CE ARE NEVOIE APLICAȚIA DE ACEST UPGRADE?
-        </h2>
-        <p class="text-muted text-base sm:text-lg">
-          Aplicația actuală acoperă baza (lineup, hartă, portofel digital), dar în mijlocul a 150.000 de oameni apar trei blocaje care afectează atât fanii, cât și încasările festivalului.
+      <div class="flex flex-col md:flex-row md:items-end justify-between mb-12 gap-4">
+        <div>
+          <span class="text-xs font-grotesk font-bold uppercase tracking-widest text-coral">01 • REALITATEA DIN COSTINEȘTI</span>
+          <h2 class="font-display font-extrabold text-3xl sm:text-5xl uppercase tracking-tight mt-2">
+            CE REZOLVĂM CONCRET ÎN TEREN
+          </h2>
+        </div>
+        <p class="text-zinc-400 text-sm sm:text-base max-w-md">
+          Aplicația actuală acoperă harta, lineup-ul și portofelul. Pulse AI adaugă stratul de inteligență în timp real care rezolvă cele 3 fricțiuni majore ale festivalului.
         </p>
       </div>
 
       <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
         <!-- Card 1 -->
-        <div class="glass-card glass-card-hover rounded-3xl p-7 flex flex-col justify-between">
-          <div>
-            <div class="w-12 h-12 rounded-2xl bg-coral/15 border border-coral/30 flex items-center justify-center text-coral mb-6">
-              <svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z"/></svg>
-            </div>
-            <span class="text-xs font-heading font-bold uppercase tracking-wider text-coral">BLOCAJ OPERAȚIONAL</span>
-            <h3 class="font-heading font-bold text-xl text-white mt-1 mb-3">1. Blocajul la Top-Up Online</h3>
-            <p class="text-muted text-sm leading-relaxed">
-              Participanții își încarcă bani online din aplicație, dar tot sunt nevoiți să stea la cozi la punctele fizice pentru validarea și sincronizarea soldului pe brățară.
-            </p>
+        <div class="glass-card rounded-3xl p-7 hover:border-lime/40 transition-all group">
+          <div class="w-12 h-12 rounded-2xl bg-coral/15 border border-coral/30 flex items-center justify-center text-coral mb-6 group-hover:scale-105 transition-transform">
+            <svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z"/></svg>
           </div>
-          <div class="mt-6 pt-4 border-t border-white/10 text-xs text-lime font-semibold">
-            Soluție AI: Rutare în timp real spre punctele de validare cu 0 așteptare
-          </div>
+          <div class="text-xs font-grotesk font-bold uppercase tracking-wider text-coral mb-2">FRICȚIUNEA #01 • CASHLESS</div>
+          <h3 class="font-display font-bold text-xl uppercase mb-3">Blocajul la Top-Up Online</h3>
+          <p class="text-zinc-400 text-sm leading-relaxed">
+            Participanții își încarcă bani online în aplicație, dar tot trebuie să stea la coadă la punctele fizice pentru validarea și sincronizarea brățării. <span class="text-white font-medium">AI-ul direcționează fluxul către punctele libere în timp real.</span>
+          </p>
         </div>
 
         <!-- Card 2 -->
-        <div class="glass-card glass-card-hover rounded-3xl p-7 flex flex-col justify-between">
-          <div>
-            <div class="w-12 h-12 rounded-2xl bg-lime/15 border border-lime/30 flex items-center justify-center text-lime mb-6">
-              <svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M13 10V3L4 14h7v7l9-11h-7z"/></svg>
-            </div>
-            <span class="text-xs font-heading font-bold uppercase tracking-wider text-lime">PIERDERE DE VÂNZĂRI</span>
-            <h3 class="font-heading font-bold text-xl text-white mt-1 mb-3">2. Aglomerația de la Barurile Principale</h3>
-            <p class="text-muted text-sm leading-relaxed">
-              În pauzele dintre headlinerii de la <strong class="text-white">Mainstage</strong>, barurile adiacente se blochează complet, în timp ce barurile dinspre <strong class="text-white">Essence</strong> sau zona de Nord rămân libere.
-            </p>
+        <div class="glass-card rounded-3xl p-7 hover:border-lime/40 transition-all group">
+          <div class="w-12 h-12 rounded-2xl bg-lime/15 border border-lime/30 flex items-center justify-center text-lime mb-6 group-hover:scale-105 transition-transform">
+            <svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M13 10V3L4 14h7v7l9-11h-7z"/></svg>
           </div>
-          <div class="mt-6 pt-4 border-t border-white/10 text-xs text-lime font-semibold">
-            Soluție AI: Reduceri dinamice flash la barurile libere pentru echilibrarea fluxului
-          </div>
+          <div class="text-xs font-grotesk font-bold uppercase tracking-wider text-lime mb-2">FRICȚIUNEA #02 • BARURI & SCENE</div>
+          <h3 class="font-display font-bold text-xl uppercase mb-3">Aglomerația de la Barurile Principale</h3>
+          <p class="text-zinc-400 text-sm leading-relaxed">
+            În pauzele dintre artiștii mari de la <strong class="text-white">Mainstage</strong>, barurile adiacente se blochează complet, în timp ce barurile spre <strong class="text-white">Essence</strong> sau <strong class="text-white">Tramvai</strong> rămân libere. <span class="text-white font-medium">Oferim reduceri dinamice pentru redistribuire instantă.</span>
+          </p>
         </div>
 
         <!-- Card 3 -->
-        <div class="glass-card glass-card-hover rounded-3xl p-7 flex flex-col justify-between">
-          <div>
-            <div class="w-12 h-12 rounded-2xl bg-magenta/15 border border-magenta/30 flex items-center justify-center text-magenta mb-6">
-              <svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M3 9a2 2 0 012-2h.93a2 2 0 001.664-.89l.812-1.22A2 2 0 0110.07 4h3.86a2 2 0 011.664.89l.812 1.22A2 2 0 0018.07 7H19a2 2 0 012 2v9a2 2 0 01-2 2H5a2 2 0 01-2-2V9z"/><path stroke-linecap="round" stroke-linejoin="round" d="M15 13a3 3 0 11-6 0 3 3 0 016 0z"/></svg>
-            </div>
-            <span class="text-xs font-heading font-bold uppercase tracking-wider text-magenta">ATENȚIE & CONȚINUT UGC</span>
-            <h3 class="font-heading font-bold text-xl text-white mt-1 mb-3">3. Pauze Moarte & Nevoie de UGC</h3>
-            <p class="text-muted text-sm leading-relaxed">
-              Între show-uri atenția publicului scade, iar organizatorii și sponsorii au nevoie continuă de fotografii reale din public și expunere organică pe TikTok & Instagram.
-            </p>
+        <div class="glass-card rounded-3xl p-7 hover:border-lime/40 transition-all group">
+          <div class="w-12 h-12 rounded-2xl bg-magenta/15 border border-magenta/30 flex items-center justify-center text-magenta mb-6 group-hover:scale-105 transition-transform">
+            <svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M3 9a2 2 0 012-2h.93a2 2 0 001.664-.89l.812-1.22A2 2 0 0110.07 4h3.86a2 2 0 011.664.89l.812 1.22A2 2 0 0018.07 7H19a2 2 0 012 2v9a2 2 0 01-2 2H5a2 2 0 01-2-2V9z"/><path stroke-linecap="round" stroke-linejoin="round" d="M15 13a3 3 0 11-6 0 3 3 0 016 0z"/></svg>
           </div>
-          <div class="mt-6 pt-4 border-t border-white/10 text-xs text-lime font-semibold">
-            Soluție AI: Provocări foto surpriză tip BeReal cu premii instant
-          </div>
+          <div class="text-xs font-grotesk font-bold uppercase tracking-wider text-magenta mb-2">FRICȚIUNEA #03 • ENGAGEMENT & UGC</div>
+          <h3 class="font-display font-bold text-xl uppercase mb-3">Pauze Moarte & Lipsă de Conținut Autentic</h3>
+          <p class="text-zinc-400 text-sm leading-relaxed">
+            Între show-uri atenția publicului scade, iar organizatorii au nevoie constantă de fotografii reale din mulțime și expunere organică. <span class="text-white font-medium">Notificarea BP Flash transformă publicul într-o rețea live de creatori.</span>
+          </p>
         </div>
       </div>
     </div>
   </section>
 
-  <!-- SECTION 2: SIMULATOR INTERACTIV AL APLICAȚIEI -->
-  <section id="simulator" class="py-20 sm:py-28 bg-obsidian border-b border-white/10">
-    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+  <!-- ==================== C. SECȚIUNEA 2 – SIMULATOR INTERACTIV AL APLICAȚIEI ==================== -->
+  <section id="simulator" class="py-20 sm:py-28 relative bg-grid-pattern">
+    <div class="pointer-events-none absolute top-1/2 left-1/4 -translate-y-1/2 w-[500px] h-[500px] bg-lime/10 blur-[150px] rounded-full"></div>
+
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
       <div class="text-center max-w-3xl mx-auto mb-14">
-        <span class="text-xs font-heading font-bold uppercase tracking-widest text-lime block mb-2">02 • DEMO INTERACTIV LIVE</span>
-        <h2 class="font-display font-extrabold text-3xl sm:text-5xl uppercase text-white mb-4">
-          TESTEAZĂ NOUA EXPERIENȚĂ DIN APLICAȚIE
+        <span class="text-xs font-grotesk font-bold uppercase tracking-widest text-lime">02 • INTERACTIVE PRODUCT DEMO</span>
+        <h2 class="font-display font-extrabold text-3xl sm:text-5xl uppercase tracking-tight mt-2">
+          TESTEAZĂ UPGRADE-UL DIRECT ÎN APLICAȚIE
         </h2>
-        <p class="text-muted text-base sm:text-lg">
-          Apasă pe cele 4 tab-uri din interiorul telefonului pentru a testa funcționalitățile în timp real. Panoul din dreapta îți explică impactul fiecărui modul.
+        <p class="text-zinc-400 text-sm sm:text-base mt-3">
+          Apasă pe cele 4 tab-uri din interiorul telefonului pentru a experimenta funcțiile <strong class="text-white">Before, During & After</strong> exact așa cum le vede un participant la festival.
         </p>
       </div>
 
-      <div class="grid grid-cols-1 lg:grid-cols-12 gap-10 items-start">
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-12 items-center">
         
-        <!-- LEFT/CENTER: IPHONE MOCKUP -->
+        <!-- LEFT / CENTER-LEFT: REALISTIC IPHONE MOCKUP -->
         <div class="lg:col-span-5 flex justify-center">
-          <div class="w-[360px] sm:w-[385px] h-[760px] bg-[#0B0B0F] rounded-[46px] phone-frame flex flex-col overflow-hidden relative">
-            
-            <!-- Notch / Dynamic Island -->
-            <div class="pt-3 pb-2 px-6 flex items-center justify-between text-[11px] font-semibold text-white/80 bg-[#0B0B0F]">
-              <span>22:48</span>
-              <div class="w-24 h-5 bg-black rounded-full border border-white/10 flex items-center justify-end pr-2">
-                <span class="w-2 h-2 rounded-full bg-lime"></span>
-              </div>
-              <div class="flex items-center gap-1.5">
-                <span>5G</span>
-                <div class="w-5 h-2.5 border border-white/60 rounded-sm p-[1px]">
-                  <div class="w-4/5 h-full bg-lime rounded-[1px]"></div>
-                </div>
-              </div>
+          <div class="w-full max-w-[375px] bg-[#0B0B0F] rounded-[46px] p-3.5 border-[3px] border-zinc-800 phone-frame relative">
+            <!-- Dynamic Island / Notch -->
+            <div class="w-28 h-6 bg-black rounded-full mx-auto mb-2 flex items-center justify-between px-3 border border-white/5">
+              <span class="w-2 h-2 rounded-full bg-emerald-400 animate-pulse"></span>
+              <span class="text-[9px] font-grotesk text-zinc-500 uppercase tracking-widest">5G • BP APP</span>
             </div>
 
-            <!-- App Top Header: Wristband Balance -->
-            <div class="px-4 py-3 bg-[#121218] border-b border-white/10 flex items-center justify-between">
-              <div>
-                <div class="text-[10px] font-heading font-bold uppercase tracking-wider text-muted">BEACH, PLEASE! APP</div>
-                <div class="text-xs font-bold text-white flex items-center gap-1.5 mt-0.5">
-                  <span class="w-2 h-2 rounded-full bg-lime"></span>
-                  Sold Brățară: <span class="text-lime">240 LEI</span> • Sincronizat
-                </div>
-              </div>
-              <span class="text-[10px] font-heading font-bold uppercase px-2.5 py-1 rounded-full bg-lime/15 text-lime border border-lime/30">
-                PULSE AI
-              </span>
-            </div>
-
-            <!-- App Main Scrollable Screen -->
-            <div id="phone-screen" class="flex-1 overflow-y-auto phone-scroll p-4 space-y-4">
+            <!-- Phone Inner Screen -->
+            <div class="bg-[#09090D] rounded-[34px] overflow-hidden border border-white/10 flex flex-col h-[660px]">
               
-              <!-- TAB 1 CONTENT: LIVE FLOW -->
-              <div id="tab-liveflow" class="space-y-4">
+              <!-- Persistent App Header (Bracelet Balance & User Status) -->
+              <div class="px-4 pt-3.5 pb-3 bg-gradient-to-b from-[#15151E] to-[#09090D] border-b border-white/10">
                 <div class="flex items-center justify-between">
-                  <div>
-                    <span class="text-[10px] font-heading font-bold uppercase text-lime tracking-wider">DURING • SMART ROUTING</span>
-                    <h3 class="font-heading font-bold text-lg text-white">Live Flow & Top-Up Radar</h3>
-                  </div>
-                  <span class="text-[10px] px-2 py-0.5 rounded bg-coral/20 text-coral font-bold uppercase">Live</span>
-                </div>
-
-                <!-- Congestion Bars -->
-                <div class="bg-card rounded-2xl p-3.5 border border-white/10 space-y-3">
-                  <div class="text-[11px] font-semibold text-muted uppercase tracking-wider">Grad de încărcare în timp real</div>
-                  
-                  <div>
-                    <div class="flex justify-between text-xs mb-1">
-                      <span class="text-white font-medium">Bar Mainstage</span>
-                      <span id="label-bar-main" class="text-coral font-bold">94% – Aglomerat</span>
-                    </div>
-                    <div class="w-full h-2 bg-white/10 rounded-full overflow-hidden">
-                      <div id="prog-bar-main" class="h-full bg-coral rounded-full transition-all duration-500" style="width: 94%"></div>
+                  <div class="flex items-center gap-2">
+                    <div class="w-7 h-7 rounded-full bg-lime text-obsidian font-display font-extrabold text-xs flex items-center justify-center">BP</div>
+                    <div>
+                      <div class="text-[11px] font-grotesk font-bold uppercase tracking-wider text-white">BEACH, PLEASE!</div>
+                      <div class="text-[10px] text-emerald-400 flex items-center gap-1">
+                        <span class="w-1.5 h-1.5 rounded-full bg-emerald-400"></span>
+                        Brățară #8492 Activă
+                      </div>
                     </div>
                   </div>
-
-                  <div>
-                    <div class="flex justify-between text-xs mb-1">
-                      <span class="text-white font-medium">Bar Nord (Essence)</span>
-                      <span id="label-bar-nord" class="text-lime font-bold">28% – Liber</span>
-                    </div>
-                    <div class="w-full h-2 bg-white/10 rounded-full overflow-hidden">
-                      <div id="prog-bar-nord" class="h-full bg-lime rounded-full transition-all duration-500" style="width: 28%"></div>
-                    </div>
-                  </div>
-
-                  <div>
-                    <div class="flex justify-between text-xs mb-1">
-                      <span class="text-white font-medium">Punct Validare Top-Up A</span>
-                      <span id="label-topup-a" class="text-coral font-bold">88% – Coadă 18m</span>
-                    </div>
-                    <div class="w-full h-2 bg-white/10 rounded-full overflow-hidden">
-                      <div id="prog-topup-a" class="h-full bg-coral rounded-full transition-all duration-500" style="width: 88%"></div>
-                    </div>
-                  </div>
-
-                  <div>
-                    <div class="flex justify-between text-xs mb-1">
-                      <span class="text-white font-medium">Punct Validare Poarta B</span>
-                      <span id="label-topup-b" class="text-lime font-bold">15% – Fast Sync</span>
-                    </div>
-                    <div class="w-full h-2 bg-white/10 rounded-full overflow-hidden">
-                      <div id="prog-topup-b" class="h-full bg-lime rounded-full transition-all duration-500" style="width: 15%"></div>
-                    </div>
+                  <div class="bg-card border border-lime/30 px-2.5 py-1 rounded-full text-right">
+                    <div class="text-[9px] text-zinc-400 uppercase font-grotesk">Sold Brățară</div>
+                    <div id="bracelet-balance" class="text-xs font-grotesk font-bold text-lime">240 LEI • Sincronizat</div>
                   </div>
                 </div>
-
-                <!-- AI Smart Alert Cards -->
-                <div id="ai-alerts-container" class="space-y-2.5">
-                  <div class="bg-gradient-to-r from-coral/20 to-card border border-coral/40 rounded-2xl p-3.5">
-                    <div class="flex items-center justify-between mb-1">
-                      <span class="text-[10px] font-bold uppercase text-coral">⚡ RECOMANDARE AI BAR</span>
-                      <span class="text-[10px] text-white/70">Acum</span>
-                    </div>
-                    <p class="text-xs text-white leading-snug">
-                      Coadă mare la Barul Mainstage. Mergi la <strong>Barul Nord</strong> în următoarele 15 min și ai <strong>15% reducere automată</strong> la orice băutură!
-                    </p>
-                  </div>
-
-                  <div class="bg-card border border-lime/30 rounded-2xl p-3.5">
-                    <div class="flex items-center justify-between mb-1">
-                      <span class="text-[10px] font-bold uppercase text-lime">💳 TOP-UP FAST SYNC</span>
-                      <span class="text-[10px] text-white/70">2 min distanță</span>
-                    </div>
-                    <p class="text-xs text-white/90 leading-snug">
-                      Confirmă-ți top-up-ul online la <strong>Punctul Poarta B</strong> în mai puțin de 1 minut!
-                    </p>
-                  </div>
-                </div>
-
-                <!-- Dynamic QR Voucher Box (shown when simulated) -->
-                <div id="liveflow-qr-box" class="hidden bg-lime text-black rounded-2xl p-3.5 flex items-center justify-between">
-                  <div>
-                    <div class="text-[10px] font-extrabold uppercase tracking-wider">VOUCHER DINAMIC ACTIV</div>
-                    <div id="liveflow-qr-title" class="font-heading font-bold text-sm mt-0.5">-15% LA BARUL NORD</div>
-                    <div class="text-[11px] font-medium opacity-80">Valabil 15:00 min • Scanează la POS</div>
-                  </div>
-                  <div class="w-12 h-12 bg-black rounded-xl p-1.5 flex items-center justify-center shrink-0">
-                    <svg class="w-full h-full text-lime" viewBox="0 0 24 24" fill="currentColor"><path d="M3 3h8v8H3V3zm2 2v4h4V5H5zm8-2h8v8h-8V3zm2 2v4h4V5h-4zM3 13h8v8H3v-8zm2 2v4h4v-4H5zm13-2h3v2h-3v-2zm-3 0h2v3h-2v-3zm3 3h3v2h-3v-2zm-3 3h2v2h-2v-2zm3 0h3v2h-3v-2z"/></svg>
-                  </div>
-                </div>
-
-                <button onclick="simulateNewAlert()" class="w-full py-3 rounded-full bg-lime text-black font-heading font-bold text-xs uppercase tracking-wider hover:brightness-110 transition cursor-pointer shadow-[0_0_20px_rgba(226,255,0,0.25)]">
-                  ⚡ Simulează Alertă Nouă AI
-                </button>
               </div>
 
-              <!-- TAB 2 CONTENT: BP FLASH (BeReal Moment) -->
-              <div id="tab-bpflash" class="hidden space-y-4">
-                <!-- Pulsing Surprise Banner -->
-                <div class="rounded-2xl p-3.5 bg-gradient-to-r from-coral via-magenta to-coral text-white animate-flash shadow-lg">
+              <!-- Dynamic Tab Content Area -->
+              <div id="phone-screen-content" class="flex-1 overflow-y-auto no-scrollbar p-4 space-y-3.5">
+                
+                <!-- ==================== TAB 1: LIVE FLOW ==================== -->
+                <div id="tab-panel-flow" class="space-y-3.5">
                   <div class="flex items-center justify-between">
-                    <span class="text-[10px] font-extrabold uppercase tracking-wider bg-black/40 px-2 py-0.5 rounded-full">
-                      PAUZĂ ÎNTRE ARTIȘTI
-                    </span>
-                    <span id="flash-timer" class="font-display font-extrabold text-base bg-black text-lime px-2.5 py-0.5 rounded-lg">
-                      01:59
-                    </span>
+                    <span class="text-[11px] font-grotesk font-bold uppercase tracking-wider text-zinc-400">Radar Aglomerație Live</span>
+                    <span class="text-[10px] bg-coral/20 text-coral px-2 py-0.5 rounded-full font-bold uppercase">AI Live Sync</span>
                   </div>
-                  <div class="font-heading font-bold text-sm uppercase mt-2">
-                    📸 BP FLASH ACTIV • PĂSTREAZĂ MOMENTUL!
-                  </div>
-                  <p class="text-[11px] text-white/90 mt-0.5">
-                    Fă o poză rapidă cu gașca înainte să expire timpul și deblochezi premii instant!
-                  </p>
-                </div>
 
-                <!-- Camera / Capture Area -->
-                <div id="flash-capture-box" class="bg-card border border-white/15 rounded-2xl p-4 text-center space-y-3">
-                  <div class="w-full h-44 rounded-xl bg-[#0D0D12] border border-dashed border-white/20 flex flex-col items-center justify-center p-4">
-                    <div class="w-12 h-12 rounded-full bg-lime/15 text-lime flex items-center justify-center mb-2">
-                      <svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M3 9a2 2 0 012-2h.93a2 2 0 001.664-.89l.812-1.22A2 2 0 0110.07 4h3.86a2 2 0 011.664.89l.812 1.22A2 2 0 0018.07 7H19a2 2 0 012 2v9a2 2 0 01-2 2H5a2 2 0 01-2-2V9z"/><circle cx="12" cy="13" r="3"/></svg>
+                  <!-- Crowd Bars Card -->
+                  <div class="bg-card rounded-2xl p-3.5 border border-white/10 space-y-3">
+                    <!-- Bar Mainstage -->
+                    <div>
+                      <div class="flex justify-between text-xs mb-1">
+                        <span class="font-medium text-white">Bar Mainstage</span>
+                        <span id="crowd-main-label" class="font-grotesk font-bold text-magenta">94% • Aglomerat</span>
+                      </div>
+                      <div class="w-full h-2 bg-black/60 rounded-full overflow-hidden">
+                        <div id="crowd-main-bar" class="h-full bg-magenta rounded-full transition-all duration-500" style="width: 94%"></div>
+                      </div>
                     </div>
-                    <p class="text-xs font-medium text-white">Camera Duală Pregătită</p>
-                    <p class="text-[11px] text-muted mt-0.5">Surprinde atmosfera de la Mainstage & gașca ta</p>
+
+                    <!-- Bar Nord -->
+                    <div>
+                      <div class="flex justify-between text-xs mb-1">
+                        <span class="font-medium text-white">Bar Nord (lângă Essence)</span>
+                        <span id="crowd-nord-label" class="font-grotesk font-bold text-lime">28% • Liber</span>
+                      </div>
+                      <div class="w-full h-2 bg-black/60 rounded-full overflow-hidden">
+                        <div id="crowd-nord-bar" class="h-full bg-lime rounded-full transition-all duration-500" style="width: 28%"></div>
+                      </div>
+                    </div>
+
+                    <!-- Top-Up A -->
+                    <div>
+                      <div class="flex justify-between text-xs mb-1">
+                        <span class="font-medium text-white">Validare Top-Up Punct A</span>
+                        <span id="crowd-topa-label" class="font-grotesk font-bold text-coral">88% • Coadă 18 min</span>
+                      </div>
+                      <div class="w-full h-2 bg-black/60 rounded-full overflow-hidden">
+                        <div id="crowd-topa-bar" class="h-full bg-coral rounded-full transition-all duration-500" style="width: 88%"></div>
+                      </div>
+                    </div>
+
+                    <!-- Top-Up Poarta B -->
+                    <div>
+                      <div class="flex justify-between text-xs mb-1">
+                        <span class="font-medium text-white">Validare Top-Up Poarta B</span>
+                        <span id="crowd-topb-label" class="font-grotesk font-bold text-emerald-400">15% • Fast Sync (&lt;1 min)</span>
+                      </div>
+                      <div class="w-full h-2 bg-black/60 rounded-full overflow-hidden">
+                        <div id="crowd-topb-bar" class="h-full bg-emerald-400 rounded-full transition-all duration-500" style="width: 15%"></div>
+                      </div>
+                    </div>
                   </div>
 
-                  <button onclick="triggerDemoFlashCapture()" class="w-full py-3 rounded-full bg-lime text-black font-heading font-bold text-xs uppercase tracking-wider hover:brightness-110 transition cursor-pointer">
-                    📸 Fă Poza cu Gașca (Demo Capture)
+                  <!-- AI Smart Alerts Container -->
+                  <div id="ai-alerts-list" class="space-y-2.5">
+                    <div class="bg-gradient-to-r from-lime/15 to-card border border-lime/40 rounded-2xl p-3">
+                      <div class="flex items-center justify-between mb-1">
+                        <span class="text-[10px] font-grotesk font-bold uppercase text-lime">⚡ RECOMANDARE SMART BAR</span>
+                        <span class="text-[10px] text-zinc-400">Acum</span>
+                      </div>
+                      <p class="text-xs text-white leading-snug">
+                        Coadă mare la Barul Mainstage. Mergi la <strong>Barul Nord</strong> în următoarele 15 min și ai <strong>15% reducere automată</strong> la orice băutură!
+                      </p>
+                      <div class="mt-2 pt-2 border-t border-white/10 flex items-center justify-between">
+                        <span class="text-[10px] font-mono text-lime bg-black/50 px-2 py-0.5 rounded">VOUCHER: NORD15-AUTO</span>
+                        <span class="text-[10px] text-zinc-300">Activ pe brățară ✓</span>
+                      </div>
+                    </div>
+
+                    <div class="bg-card border border-emerald-500/30 rounded-2xl p-3">
+                      <div class="flex items-center justify-between mb-1">
+                        <span class="text-[10px] font-grotesk font-bold uppercase text-emerald-400">💳 FAST TOP-UP SYNC</span>
+                        <span class="text-[10px] text-zinc-400">Live</span>
+                      </div>
+                      <p class="text-xs text-zinc-200 leading-snug">
+                        Confirmă-ți top-up-ul online la <strong>Punctul Poarta B</strong> în mai puțin de 1 minut — 0 persoane la coadă!
+                      </p>
+                    </div>
+                  </div>
+
+                  <!-- Interactive Simulate Button -->
+                  <button onclick="simulateNewAlert()" class="w-full py-3 px-4 rounded-full bg-lime hover:bg-[#d3ee00] text-obsidian font-grotesk font-bold text-xs uppercase tracking-wider transition-all flex items-center justify-center gap-2 shadow-lg cursor-pointer">
+                    <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M4 4v5h.582m15.356 2A8.001 8.001 0 004.582 9m0 0H9m11 11v-5h-.581m0 0a8.003 8.003 0 01-15.357-2m15.357 2H15"/></svg>
+                    <span>Simulează Alertă Nouă AI</span>
                   </button>
-
-                  <label class="block w-full py-2 rounded-full bg-white/5 border border-white/15 text-white/80 font-heading font-semibold text-[11px] uppercase tracking-wider hover:bg-white/10 transition cursor-pointer">
-                    Sau încarcă o poză reală din telefon
-                    <input type="file" accept="image/*" class="hidden" onchange="handleRealPhotoUpload(event)" />
-                  </label>
                 </div>
 
-                <!-- Result BeReal Card (Hidden until captured) -->
-                <div id="flash-result-box" class="hidden space-y-3">
-                  <div class="relative rounded-2xl overflow-hidden border-2 border-lime bg-[#121218]">
-                    <div id="flash-photo-preview" class="w-full h-48 bg-gradient-to-br from-coral/40 via-purple-900/50 to-black flex flex-col items-center justify-center relative overflow-hidden">
-                      <!-- Default simulated crowd visual -->
-                      <div id="flash-simulated-art" class="text-center p-4 z-10">
-                        <div class="inline-block px-3 py-1 rounded-full bg-black/70 border border-lime/50 text-lime text-[10px] font-bold uppercase mb-2">
-                          DUAL CAM • FRONT + BACK
-                        </div>
-                        <div class="font-display font-extrabold text-xl text-white uppercase">
-                          SQUAD @ MAINSTAGE 🔥
-                        </div>
-                        <p class="text-[11px] text-white/80 mt-1">În așteptarea headliner-ului • Crowd Energy 99%</p>
-                      </div>
-                      <img id="flash-uploaded-img" class="hidden absolute inset-0 w-full h-full object-cover" alt="BP Flash Capture" />
-                    </div>
-
-                    <!-- Official Watermark Overlay -->
-                    <div class="p-3 bg-black/90 flex items-center justify-between border-t border-white/10">
+                <!-- ==================== TAB 2: BP FLASH (BEREAL MOMENT) ==================== -->
+                <div id="tab-panel-flash" class="hidden space-y-3.5">
+                  <!-- Pulsing Surpise Banner -->
+                  <div class="bg-gradient-to-r from-magenta via-coral to-lime p-[1.5px] rounded-2xl animate-pulse-fast">
+                    <div class="bg-[#120A10] rounded-[15px] p-3 flex items-center justify-between">
                       <div>
-                        <div class="text-[11px] font-bold text-white flex items-center gap-1.5">
-                          <span>📍 Mainstage • Costinești</span>
-                          <span id="flash-capture-time" class="text-lime">22:48</span>
+                        <div class="text-[10px] font-grotesk font-extrabold uppercase tracking-wider text-lime flex items-center gap-1.5">
+                          <span class="w-2 h-2 rounded-full bg-magenta animate-ping"></span>
+                          BP FLASH ACTIV • PAUZĂ MAINSTAGE
                         </div>
-                        <div class="text-[10px] text-muted">Watermark oficial BEACH, PLEASE! 2027</div>
+                        <div class="text-xs font-bold text-white mt-0.5">Păstrează momentul cu gașca!</div>
                       </div>
-                      <span class="text-[9px] font-heading font-extrabold uppercase bg-lime text-black px-2 py-1 rounded">
-                        UGC VERIFICAT
-                      </span>
+                      <div class="bg-black/80 border border-coral/50 px-2.5 py-1.5 rounded-xl text-center">
+                        <div class="text-[9px] text-zinc-400 uppercase">Timp rămas</div>
+                        <div id="flash-timer" class="font-mono font-bold text-sm text-coral">01:59</div>
+                      </div>
                     </div>
                   </div>
 
-                  <!-- Unlocked Reward -->
-                  <div class="bg-lime/15 border border-lime rounded-2xl p-3.5">
-                    <div class="text-[10px] font-extrabold uppercase text-lime tracking-wider">🎁 PREMIU DEBLOCAT INSTANT</div>
-                    <div class="font-heading font-bold text-sm text-white mt-0.5">
-                      VOUCHER: 1+1 Ursus / Soft Drink la Barul Nord
+                  <!-- Capture Area (Initial State) -->
+                  <div id="flash-capture-box" class="bg-card border border-white/10 rounded-2xl p-4 text-center space-y-3">
+                    <div class="w-16 h-16 rounded-full bg-lime/15 border border-lime/40 mx-auto flex items-center justify-center text-lime">
+                      <svg class="w-8 h-8" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M3 9a2 2 0 012-2h.93a2 2 0 001.664-.89l.812-1.22A2 2 0 0110.07 4h3.86a2 2 0 011.664.89l.812 1.22A2 2 0 0018.07 7H19a2 2 0 012 2v9a2 2 0 01-2 2H5a2 2 0 01-2-2V9z"/><path stroke-linecap="round" stroke-linejoin="round" d="M15 13a3 3 0 11-6 0 3 3 0 016 0z"/></svg>
                     </div>
-                    <div class="text-[11px] text-lime mt-1 font-medium">+250 XP adăugați pentru VIP Upgrade</div>
+                    <div>
+                      <h4 class="font-display font-bold text-sm uppercase text-white">Arată-ne gașca ta acum!</h4>
+                      <p class="text-[11px] text-zinc-400 mt-1">
+                        Trimite o poză spontană înainte să expire timpul și deblochezi instant un premiu la bar sau merch.
+                      </p>
+                    </div>
+
+                    <div class="space-y-2 pt-1">
+                      <button onclick="triggerFlashCapture()" class="w-full py-3 px-4 rounded-full bg-lime hover:bg-[#d3ee00] text-obsidian font-grotesk font-bold text-xs uppercase tracking-wider transition-all cursor-pointer">
+                        📸 Fă Poza cu Gașca (Demo Capture)
+                      </button>
+                      <label class="block w-full py-2 px-3 rounded-full bg-white/5 hover:bg-white/10 border border-white/15 text-[11px] font-grotesk font-semibold text-zinc-300 cursor-pointer transition-all">
+                        Sau încarcă o poză reală din dispozitiv
+                        <input type="file" accept="image/*" onchange="handleRealPhotoUpload(event)" class="hidden" />
+                      </label>
+                    </div>
                   </div>
 
-                  <!-- Social & Gallery status -->
-                  <div class="bg-card border border-white/10 rounded-xl p-3 flex items-center justify-between text-[11px]">
-                    <span class="text-white/90">✓ Adăugată în Galeria Oficială & IG Story</span>
-                    <button onclick="resetFlashCapture()" class="text-lime font-bold underline cursor-pointer">Refă</button>
+                  <!-- Captured Result Card (Hidden until captured) -->
+                  <div id="flash-result-box" class="hidden space-y-3">
+                    <!-- BeReal Style Card -->
+                    <div class="relative rounded-2xl overflow-hidden border-2 border-lime bg-black">
+                      <div id="flash-photo-preview" class="h-44 w-full bg-gradient-to-br from-[#1f1629] via-[#2c1320] to-[#0f1c18] flex flex-col items-center justify-center relative overflow-hidden">
+                        <!-- Stylized Crowd / Festival Illustration SVG -->
+                        <svg class="w-full h-full object-cover opacity-90" viewBox="0 0 320 180" fill="none">
+                          <rect width="320" height="180" fill="url(#stageGrad)"/>
+                          <circle cx="70" cy="45" r="35" fill="#E2FF00" fill-opacity="0.22"/>
+                          <circle cx="250" cy="40" r="45" fill="#FF2E63" fill-opacity="0.28"/>
+                          <path d="M0 135 Q40 110 80 130 T160 125 T240 132 T320 120 L320 180 L0 180 Z" fill="#09090D"/>
+                          <circle cx="115" cy="112" r="14" fill="#E2FF00"/>
+                          <circle cx="160" cy="105" r="16" fill="#FF4D00"/>
+                          <circle cx="205" cy="114" r="14" fill="#FFFFFF"/>
+                          <text x="160" y="158" text-anchor="middle" fill="#E2FF00" font-family="sans-serif" font-weight="800" font-size="13" letter-spacing="1">GAȘCA LA MAINSTAGE 🔥</text>
+                          <defs>
+                            <linearGradient id="stageGrad" x1="0" y1="0" x2="320" y2="180" gradientUnits="userSpaceOnUse">
+                              <stop stop-color="#1E132B"/>
+                              <stop offset="0.5" stop-color="#351424"/>
+                              <stop offset="1" stop-color="#121A14"/>
+                            </linearGradient>
+                          </defs>
+                        </svg>
+                      </div>
+
+                      <!-- Top Watermark Overlay -->
+                      <div class="absolute top-2.5 left-2.5 right-2.5 flex items-center justify-between">
+                        <span class="bg-black/75 backdrop-blur-md text-white text-[10px] font-grotesk font-bold px-2.5 py-1 rounded-full border border-white/15">
+                          📍 Mainstage • Costinești
+                        </span>
+                        <span id="flash-timestamp" class="bg-lime text-obsidian text-[10px] font-grotesk font-extrabold px-2 py-0.5 rounded-full">
+                          23:42 LIVE
+                        </span>
+                      </div>
+
+                      <!-- Official BP Watermark Bottom -->
+                      <div class="bg-black/90 px-3 py-1.5 flex items-center justify-between border-t border-white/10">
+                        <span class="font-display font-extrabold text-[10px] tracking-wider text-lime">BEACH, PLEASE! OFFICIAL FLASH</span>
+                        <span class="text-[9px] text-emerald-400 font-semibold">✓ Adăugat în Galeria Festivalului</span>
+                      </div>
+                    </div>
+
+                    <!-- Unlocked Reward Banner -->
+                    <div class="bg-gradient-to-r from-lime/20 to-emerald-500/10 border border-lime rounded-2xl p-3">
+                      <div class="text-[10px] font-grotesk font-extrabold uppercase text-lime">🎁 VOUCHER DEBLOCAT INSTANT</div>
+                      <div class="text-xs font-bold text-white mt-0.5">1+1 Ursus / Soft Drink la Barul Nord + 150 pct VIP Upgrade</div>
+                      <div class="mt-2 flex items-center justify-between gap-2">
+                        <button onclick="shareFlashSocial()" id="share-flash-btn" class="flex-1 py-1.5 px-3 rounded-full bg-white text-obsidian font-grotesk font-bold text-[10px] uppercase tracking-wider hover:bg-lime transition-colors cursor-pointer">
+                          Share pe IG Story / TikTok
+                        </button>
+                        <button onclick="resetFlashCapture()" class="py-1.5 px-3 rounded-full bg-white/10 text-zinc-300 text-[10px] font-grotesk uppercase hover:bg-white/20 cursor-pointer">
+                          Refă
+                        </button>
+                      </div>
+                    </div>
                   </div>
                 </div>
-              </div>
 
-              <!-- TAB 3 CONTENT: VIBE MATCH -->
-              <div id="tab-vibematch" class="hidden space-y-4">
-                <div>
-                  <span class="text-[10px] font-heading font-bold uppercase text-magenta tracking-wider">DURING • SOCIAL RADAR</span>
-                  <h3 class="font-heading font-bold text-lg text-white">Vibe Match • Găsește Gașca</h3>
-                </div>
+                <!-- ==================== TAB 3: VIBE MATCH ==================== -->
+                <div id="tab-panel-vibe" class="hidden space-y-3.5">
+                  <div>
+                    <div class="text-[11px] font-grotesk font-bold uppercase tracking-wider text-zinc-400 mb-1.5">Zona ta curentă în festival</div>
+                    <select id="vibe-zone-select" onchange="renderVibeMatches()" class="w-full bg-card border border-white/15 rounded-xl px-3 py-2.5 text-xs text-white font-medium focus:outline-none focus:border-lime">
+                      <option value="mainstage">Mainstage – Trap / Rage</option>
+                      <option value="essence">Essence Stage – Melodic / Afro</option>
+                      <option value="food">Food Court & Chill Zone</option>
+                    </select>
+                  </div>
 
-                <div class="bg-card border border-white/10 rounded-2xl p-3.5 space-y-3">
-                  <label class="block text-[11px] font-semibold uppercase text-muted">Zona ta curentă în festival</label>
-                  <select id="vibematch-zone" class="w-full bg-[#0D0D12] border border-white/15 rounded-xl px-3 py-2.5 text-xs text-white font-medium focus:outline-none focus:border-lime">
-                    <option value="mainstage">Mainstage – Trap / Rage</option>
-                    <option value="essence">Essence Stage – Melodic / Afro</option>
-                    <option value="foodcourt">Food Court & Chill Zone</option>
-                  </select>
-
-                  <button onclick="findCompatibleUsers()" class="w-full py-2.5 rounded-full bg-lime text-black font-heading font-bold text-xs uppercase tracking-wider hover:brightness-110 transition cursor-pointer">
+                  <button onclick="renderVibeMatches(true)" class="w-full py-2.5 px-4 rounded-full bg-lime hover:bg-[#d3ee00] text-obsidian font-grotesk font-bold text-xs uppercase tracking-wider transition-all cursor-pointer">
                     🔍 Găsește Participanți Compatibili
                   </button>
+
+                  <!-- Matched Profiles Container -->
+                  <div id="vibe-profiles-list" class="space-y-2.5">
+                    <!-- Populated dynamically by JS -->
+                  </div>
                 </div>
 
-                <div id="vibematch-list" class="space-y-2.5">
-                  <!-- Populated by JS -->
-                </div>
-              </div>
-
-              <!-- TAB 4 CONTENT: BP WRAPPED -->
-              <div id="tab-wrapped" class="hidden space-y-3">
-                <div class="flex items-center justify-between">
-                  <span class="text-[10px] font-heading font-bold uppercase text-lime tracking-wider">AFTER • RECAP PERSONALIZAT</span>
-                  <span id="wrapped-step-label" class="text-[11px] font-bold text-muted">1 / 4</span>
-                </div>
-
-                <!-- Story Progress Bars -->
-                <div class="grid grid-cols-4 gap-1.5">
-                  <div id="wrap-bar-0" class="h-1 rounded-full bg-lime transition-all"></div>
-                  <div id="wrap-bar-1" class="h-1 rounded-full bg-white/20 transition-all"></div>
-                  <div id="wrap-bar-2" class="h-1 rounded-full bg-white/20 transition-all"></div>
-                  <div id="wrap-bar-3" class="h-1 rounded-full bg-white/20 transition-all"></div>
-                </div>
-
-                <!-- Wrapped Slide Card -->
-                <div id="wrapped-card" class="rounded-3xl p-5 min-h-[340px] flex flex-col justify-between bg-gradient-to-br from-[#1B1B26] via-[#121218] to-black border border-lime/40 relative overflow-hidden">
-                  <div class="flex items-center justify-between z-10">
-                    <span class="text-[10px] font-display font-extrabold uppercase tracking-wider px-2.5 py-1 rounded-full bg-lime text-black">
-                      BP WRAPPED
-                    </span>
-                    <span class="text-[10px] font-bold text-white/60">NIBIRU • COSTINEȘTI</span>
+                <!-- ==================== TAB 4: BP WRAPPED (AFTER) ==================== -->
+                <div id="tab-panel-wrapped" class="hidden space-y-3.5">
+                  <div class="flex items-center justify-between">
+                    <span class="text-[10px] font-grotesk font-bold uppercase tracking-widest text-lime">AFTER EXPERIENCE • RECAP</span>
+                    <span id="wrapped-step-indicator" class="text-[10px] font-mono text-zinc-400">Slide 1 / 4</span>
                   </div>
 
-                  <div id="wrapped-slide-content" class="my-auto py-4 z-10">
-                    <!-- Dynamic slide content -->
+                  <!-- Wrapped Story Progress Bars -->
+                  <div class="grid grid-cols-4 gap-1.5">
+                    <div id="wrap-bar-0" class="h-1 rounded-full bg-lime transition-all"></div>
+                    <div id="wrap-bar-1" class="h-1 rounded-full bg-white/20 transition-all"></div>
+                    <div id="wrap-bar-2" class="h-1 rounded-full bg-white/20 transition-all"></div>
+                    <div id="wrap-bar-3" class="h-1 rounded-full bg-white/20 transition-all"></div>
                   </div>
 
-                  <div class="flex items-center justify-between gap-2 z-10 pt-3 border-t border-white/10">
-                    <button onclick="prevWrappedSlide()" class="px-3.5 py-2 rounded-full bg-white/10 text-white text-xs font-bold hover:bg-white/20 transition cursor-pointer">
-                      ← Înapoi
+                  <!-- Wrapped Card Display -->
+                  <div id="wrapped-slide-card" class="rounded-3xl p-5 min-h-[260px] flex flex-col justify-between bg-gradient-to-br from-[#1f2408] via-[#14141C] to-[#260d18] border border-lime/40 relative overflow-hidden">
+                    <!-- Dynamic content injected by JS -->
+                  </div>
+
+                  <!-- Slide Navigation Button -->
+                  <div class="flex gap-2">
+                    <button onclick="prevWrappedSlide()" class="px-4 py-2.5 rounded-full bg-card border border-white/15 text-xs font-grotesk font-bold uppercase text-zinc-300 hover:text-white cursor-pointer">
+                      ←
                     </button>
-                    <button onclick="nextWrappedSlide()" id="wrapped-next-btn" class="px-4 py-2 rounded-full bg-lime text-black text-xs font-heading font-bold uppercase hover:brightness-110 transition cursor-pointer">
+                    <button onclick="nextWrappedSlide()" id="wrapped-next-btn" class="flex-1 py-2.5 px-4 rounded-full bg-lime hover:bg-[#d3ee00] text-obsidian font-grotesk font-bold text-xs uppercase tracking-wider transition-all cursor-pointer">
                       Următorul Slide →
                     </button>
                   </div>
                 </div>
+
               </div>
 
-            </div>
+              <!-- Bottom Phone Navigation Tabs (4 Functional Tabs) -->
+              <div class="bg-[#0E0E14] border-t border-white/10 px-2 py-2 grid grid-cols-4 gap-1">
+                <button onclick="switchPhoneTab('flow')" id="nav-btn-flow" class="phone-tab-btn flex flex-col items-center justify-center py-1.5 rounded-xl bg-lime/15 text-lime transition-all cursor-pointer">
+                  <svg class="w-4 h-4 mb-0.5" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M13 10V3L4 14h7v7l9-11h-7z"/></svg>
+                  <span class="text-[9px] font-grotesk font-bold uppercase">Live Flow</span>
+                </button>
 
-            <!-- Phone Bottom Navigation Bar -->
-            <div class="bg-[#121218] border-t border-white/10 px-2 py-2.5 grid grid-cols-4 gap-1">
-              <button onclick="switchPhoneTab('liveflow')" id="nav-liveflow" class="phone-nav-btn flex flex-col items-center justify-center py-1.5 rounded-xl bg-lime/15 text-lime transition cursor-pointer">
-                <span class="text-sm">⚡</span>
-                <span class="text-[10px] font-heading font-bold uppercase mt-0.5">Live Flow</span>
-              </button>
-              <button onclick="switchPhoneTab('bpflash')" id="nav-bpflash" class="phone-nav-btn flex flex-col items-center justify-center py-1.5 rounded-xl text-muted hover:text-white transition cursor-pointer">
-                <span class="text-sm">📸</span>
-                <span class="text-[10px] font-heading font-bold uppercase mt-0.5">BP Flash</span>
-              </button>
-              <button onclick="switchPhoneTab('vibematch')" id="nav-vibematch" class="phone-nav-btn flex flex-col items-center justify-center py-1.5 rounded-xl text-muted hover:text-white transition cursor-pointer">
-                <span class="text-sm">🔥</span>
-                <span class="text-[10px] font-heading font-bold uppercase mt-0.5">Vibe Match</span>
-              </button>
-              <button onclick="switchPhoneTab('wrapped')" id="nav-wrapped" class="phone-nav-btn flex flex-col items-center justify-center py-1.5 rounded-xl text-muted hover:text-white transition cursor-pointer">
-                <span class="text-sm">🎁</span>
-                <span class="text-[10px] font-heading font-bold uppercase mt-0.5">Wrapped</span>
-              </button>
-            </div>
+                <button onclick="switchPhoneTab('flash')" id="nav-btn-flash" class="phone-tab-btn flex flex-col items-center justify-center py-1.5 rounded-xl text-zinc-400 hover:text-white transition-all cursor-pointer relative">
+                  <span class="absolute top-1 right-3 w-1.5 h-1.5 rounded-full bg-coral animate-ping"></span>
+                  <svg class="w-4 h-4 mb-0.5" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M3 9a2 2 0 012-2h.93a2 2 0 001.664-.89l.812-1.22A2 2 0 0110.07 4h3.86a2 2 0 011.664.89l.812 1.22A2 2 0 0018.07 7H19a2 2 0 012 2v9a2 2 0 01-2 2H5a2 2 0 01-2-2V9z"/></svg>
+                  <span class="text-[9px] font-grotesk font-bold uppercase">BP Flash</span>
+                </button>
 
+                <button onclick="switchPhoneTab('vibe')" id="nav-btn-vibe" class="phone-tab-btn flex flex-col items-center justify-center py-1.5 rounded-xl text-zinc-400 hover:text-white transition-all cursor-pointer">
+                  <svg class="w-4 h-4 mb-0.5" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M17 20h5v-2a3 3 0 00-5.356-1.857M17 20H7m10 0v-2c0-.656-.126-1.283-.356-1.857M7 20H2v-2a3 3 0 015.356-1.857M7 20v-2c0-.656.126-1.283.356-1.857m0 0a5.002 5.002 0 019.288 0M15 7a3 3 0 11-6 0 3 3 0 016 0z"/></svg>
+                  <span class="text-[9px] font-grotesk font-bold uppercase">Vibe Match</span>
+                </button>
+
+                <button onclick="switchPhoneTab('wrapped')" id="nav-btn-wrapped" class="phone-tab-btn flex flex-col items-center justify-center py-1.5 rounded-xl text-zinc-400 hover:text-white transition-all cursor-pointer">
+                  <svg class="w-4 h-4 mb-0.5" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M5 3v4M3 5h4M6 17v4m-2-2h4m5-16l2.286 6.857L21 12l-5.714 2.143L13 21l-2.286-6.857L5 12l5.714-2.143L13 3z"/></svg>
+                  <span class="text-[9px] font-grotesk font-bold uppercase">Wrapped</span>
+                </button>
+              </div>
+            </div>
           </div>
         </div>
 
-        <!-- RIGHT: SYNCHRONIZED EXPLANATION PANEL -->
+        <!-- RIGHT: SYNCHRONIZED EXPLANATORY PANEL -->
         <div class="lg:col-span-7 space-y-6">
-          <!-- Tab Selector Pills for Desktop convenience -->
+          <!-- Quick Sync Pills -->
           <div class="flex flex-wrap gap-2">
-            <button onclick="switchPhoneTab('liveflow')" id="pill-liveflow" class="px-4 py-2 rounded-full text-xs font-heading font-bold uppercase bg-lime text-black transition cursor-pointer">
-              1. Live Flow (During)
+            <button onclick="switchPhoneTab('flow')" id="pill-flow" class="sync-pill px-4 py-2 rounded-full text-xs font-grotesk font-bold uppercase tracking-wider bg-lime text-obsidian transition-all cursor-pointer">
+              01. Live Flow & Top-Up
             </button>
-            <button onclick="switchPhoneTab('bpflash')" id="pill-bpflash" class="px-4 py-2 rounded-full text-xs font-heading font-bold uppercase bg-card text-muted border border-white/10 hover:text-white transition cursor-pointer">
-              2. BP Flash / BeReal (During)
+            <button onclick="switchPhoneTab('flash')" id="pill-flash" class="sync-pill px-4 py-2 rounded-full text-xs font-grotesk font-bold uppercase tracking-wider bg-card text-zinc-400 border border-white/10 hover:text-white transition-all cursor-pointer">
+              02. BP Flash (UGC)
             </button>
-            <button onclick="switchPhoneTab('vibematch')" id="pill-vibematch" class="px-4 py-2 rounded-full text-xs font-heading font-bold uppercase bg-card text-muted border border-white/10 hover:text-white transition cursor-pointer">
-              3. Vibe Match (During)
+            <button onclick="switchPhoneTab('vibe')" id="pill-vibe" class="sync-pill px-4 py-2 rounded-full text-xs font-grotesk font-bold uppercase tracking-wider bg-card text-zinc-400 border border-white/10 hover:text-white transition-all cursor-pointer">
+              03. Vibe Match
             </button>
-            <button onclick="switchPhoneTab('wrapped')" id="pill-wrapped" class="px-4 py-2 rounded-full text-xs font-heading font-bold uppercase bg-card text-muted border border-white/10 hover:text-white transition cursor-pointer">
-              4. BP Wrapped (After)
+            <button onclick="switchPhoneTab('wrapped')" id="pill-wrapped" class="sync-pill px-4 py-2 rounded-full text-xs font-grotesk font-bold uppercase tracking-wider bg-card text-zinc-400 border border-white/10 hover:text-white transition-all cursor-pointer">
+              04. BP Wrapped (After)
             </button>
           </div>
 
           <!-- Dynamic Explanation Card -->
-          <div id="explanation-panel" class="glass-card rounded-3xl p-8 sm:p-10 space-y-6">
-            <!-- Populated dynamically by JS -->
-          </div>
-
-          <!-- Architecture Note -->
-          <div class="glass-card rounded-2xl p-6 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4 border-l-4 border-l-lime">
-            <div>
-              <div class="text-xs font-heading font-bold uppercase text-lime">INTEGRARE ZERO-FRICTION</div>
-              <p class="text-sm text-white/90 mt-1">
-                Nu necesită hardware suplimentar în perimetru: folosește datele anonimizate din tranzacțiile POS cashless și notificările push deja existente în aplicația oficială.
-              </p>
-            </div>
-            <span class="shrink-0 text-xs font-heading font-bold uppercase px-3 py-1.5 rounded-full bg-white/5 border border-white/10 text-muted">
-              iOS & Android Ready
-            </span>
+          <div id="sync-explanation-card" class="glass-card rounded-3xl p-7 sm:p-9 border border-white/15 space-y-6">
+            <!-- Injected by JS based on active tab -->
           </div>
         </div>
 
@@ -612,278 +596,301 @@
     </div>
   </section>
 
-  <!-- SECTION 3: IMPACT B2B PENTRU ORGANIZATORI ȘI SPONSORII FESTIVALULUI -->
-  <section id="impact-b2b" class="py-20 sm:py-28 bg-surface border-b border-white/10">
+  <!-- ==================== D. SECȚIUNEA 3 – IMPACT B2B PENTRU ORGANIZATORI & SPONSORII FESTIVALULUI ==================== -->
+  <section id="impact-b2b" class="py-20 sm:py-28 bg-surface border-t border-white/10">
     <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
       <div class="max-w-3xl mb-12">
-        <span class="text-xs font-heading font-bold uppercase tracking-widest text-lime block mb-2">03 • CALCULATOR B2B & MONETIZARE</span>
-        <h2 class="font-display font-extrabold text-3xl sm:text-5xl uppercase text-white mb-4">
-          CE CÂȘTIGĂ ORGANIZATORII ȘI SPONSORII?
+        <span class="text-xs font-grotesk font-bold uppercase tracking-widest text-lime">03 • MONETIZARE & ROI PENTRU ORGANIZATORI</span>
+        <h2 class="font-display font-extrabold text-3xl sm:text-5xl uppercase tracking-tight mt-2">
+          CE CÂȘTIGĂ ECOSISTEMUL BEACH, PLEASE!
         </h2>
-        <p class="text-muted text-base sm:text-lg">
-          Ajustează numărul de participanți pentru a vedea impactul estimat al modulelor <strong class="text-white">PULSE AI</strong> asupra vânzărilor la bar, conținutului UGC și biletelor Early Bird.
+        <p class="text-zinc-400 text-sm sm:text-base mt-3">
+          Ajustează numărul de participanți din simulatorul de mai jos pentru a vedea impactul financiar, volumul de conținut UGC gratuit și vânzările generate de integrarea Pulse AI.
         </p>
       </div>
 
-      <!-- Interactive B2B Slider Card -->
-      <div class="glass-card rounded-3xl p-6 sm:p-10 mb-12 border border-lime/25">
-        <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4 mb-6">
+      <!-- Interactive Slider Control Box -->
+      <div class="glass-card rounded-3xl p-6 sm:p-8 mb-8 border border-lime/25">
+        <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4 mb-5">
           <div>
-            <label for="participants-slider" class="text-xs font-heading font-bold uppercase tracking-wider text-muted block">
-              SCALĂ EVENIMENT (NUMĂR PARTICIPANȚI)
-            </label>
-            <div class="font-display font-extrabold text-3xl sm:text-5xl text-lime mt-1">
-              <span id="slider-val-display">150.000</span> <span class="text-lg sm:text-2xl text-white font-heading">participanți</span>
-            </div>
+            <div class="text-xs font-grotesk font-bold uppercase tracking-wider text-zinc-400">Scară Festival (Participanți Activi în Aplicație)</div>
+            <div class="text-sm text-zinc-300 mt-0.5">Mișcă slider-ul pentru a simula diferite ediții / zile de festival</div>
           </div>
-          <div class="text-xs text-muted bg-obsidian px-4 py-2.5 rounded-2xl border border-white/10">
-            Model estimativ bazat pe 5 zile de festival la Nibiru, Costinești
+          <div class="bg-obsidian border border-lime/40 px-5 py-2.5 rounded-2xl text-right">
+            <span id="b2b-attendees-display" class="font-display font-extrabold text-2xl sm:text-3xl text-lime">120.000</span>
+            <span class="text-xs font-grotesk uppercase text-zinc-400 block">participanți</span>
           </div>
         </div>
 
-        <input id="participants-slider" type="range" min="50000" max="150000" step="5000" value="150000" class="w-full mb-8" oninput="updateB2BMetrics(this.value)" />
-
-        <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5">
-          <!-- KPI 1 -->
-          <div class="bg-obsidian rounded-2xl p-5 border border-white/10">
-            <div class="text-xs font-heading font-bold uppercase text-magenta mb-2">CONȚINUT UGC GRATUIT</div>
-            <div id="kpi-ugc" class="font-display font-extrabold text-3xl text-white mb-1">105.000</div>
-            <p class="text-xs text-muted">Fotografii & clipuri autentice generate prin BP Flash (~35% activare × 2 capturi)</p>
-          </div>
-
-          <!-- KPI 2 -->
-          <div class="bg-obsidian rounded-2xl p-5 border border-white/10">
-            <div class="text-xs font-heading font-bold uppercase text-lime mb-2">VÂNZĂRI EXTRA LA BARURI</div>
-            <div id="kpi-bars" class="font-display font-extrabold text-3xl text-lime mb-1">+€540.000</div>
-            <p class="text-xs text-muted">+24% rulaj prin decongestionarea cozilor cu reduceri dinamice</p>
-          </div>
-
-          <!-- KPI 3 -->
-          <div class="bg-obsidian rounded-2xl p-5 border border-white/10">
-            <div class="text-xs font-heading font-bold uppercase text-coral mb-2">EXPUNERE MEDIA ORGANICĂ</div>
-            <div id="kpi-media" class="font-display font-extrabold text-3xl text-white mb-1">€315.000</div>
-            <p class="text-xs text-muted">Valoare echivalentă Earned Media pe TikTok & Instagram Stories</p>
-          </div>
-
-          <!-- KPI 4 -->
-          <div class="bg-obsidian rounded-2xl p-5 border border-white/10">
-            <div class="text-xs font-heading font-bold uppercase text-lime mb-2">BILETE EARLY BIRD (48H)</div>
-            <div id="kpi-earlybird" class="font-display font-extrabold text-3xl text-white mb-1">18.000</div>
-            <p class="text-xs text-muted">Conversii directe din ultimul ecran BP Wrapped (12% rată de retenție)</p>
-          </div>
+        <input id="b2b-slider" type="range" min="50000" max="150000" step="5000" value="120000" oninput="updateB2BCalculator(this.value)" class="w-full bp-slider" />
+        <div class="flex justify-between text-[11px] font-grotesk text-zinc-500 mt-2">
+          <span>50.000 participanți</span>
+          <span>100.000 participanți</span>
+          <span>150.000 participanți</span>
         </div>
       </div>
 
-      <!-- Sponsor Integrations Grid -->
-      <div>
-        <h3 class="font-heading font-bold text-xl uppercase text-white mb-6">
-          Integrări native pentru partenerii oficiali ai festivalului
-        </h3>
-        <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5">
-          <div class="glass-card rounded-2xl p-5">
-            <div class="text-xs font-heading font-extrabold uppercase text-lime mb-1">BANCA TRANSILVANIA</div>
-            <div class="font-bold text-white text-sm mb-2">Instant Top-Up & Cashback</div>
-            <p class="text-xs text-muted leading-relaxed">Notificări smart pentru validare rapidă la punctele BT și 10% cashback la plățile cu cardul în zonele mai libere.</p>
+      <!-- 4 Real-Time KPI Cards -->
+      <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5 mb-14">
+        <div class="glass-card rounded-3xl p-6 border-t-2 border-t-lime">
+          <div class="text-xs font-grotesk font-bold uppercase text-zinc-400">Conținut UGC Gratuit (BP Flash)</div>
+          <div id="kpi-ugc" class="font-display font-extrabold text-3xl text-white mt-2">42.000</div>
+          <p class="text-xs text-zinc-400 mt-2 leading-relaxed">
+            Fotografii și clipuri autentice din public (~35% rată de participare), gata de repostare oficială.
+          </p>
+        </div>
+
+        <div class="glass-card rounded-3xl p-6 border-t-2 border-t-coral">
+          <div class="text-xs font-grotesk font-bold uppercase text-zinc-400">Creștere Vânzări Baruri (+24%)</div>
+          <div id="kpi-bar-revenue" class="font-display font-extrabold text-3xl text-coral mt-2">+432.000 €</div>
+          <p class="text-xs text-zinc-400 mt-2 leading-relaxed">
+            Venit suplimentar recuperat prin direcționarea fanilor de la barurile blocate către cele libere.
+          </p>
+        </div>
+
+        <div class="glass-card rounded-3xl p-6 border-t-2 border-t-magenta">
+          <div class="text-xs font-grotesk font-bold uppercase text-zinc-400">Expunere Organică Social Media</div>
+          <div id="kpi-media-value" class="font-display font-extrabold text-3xl text-magenta mt-2">189.000 €</div>
+          <p class="text-xs text-zinc-400 mt-2 leading-relaxed">
+            Valoare media echivalentă pe TikTok & Instagram prin template-urile branduite BP Flash.
+          </p>
+        </div>
+
+        <div class="glass-card rounded-3xl p-6 border-t-2 border-t-emerald-400">
+          <div class="text-xs font-grotesk font-bold uppercase text-zinc-400">Bilete Early Bird (48h After)</div>
+          <div id="kpi-early-bird" class="font-display font-extrabold text-3xl text-lime mt-2">21.600</div>
+          <p class="text-xs text-zinc-400 mt-2 leading-relaxed">
+            Conversii directe din ultimul slide al experienței personalizate <strong class="text-white">BP Wrapped</strong>.
+          </p>
+        </div>
+      </div>
+
+      <!-- Brand & Sponsor Integration Grid -->
+      <div class="glass-card rounded-3xl p-7 sm:p-8">
+        <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2 mb-6">
+          <div>
+            <h3 class="font-display font-bold text-xl uppercase">Activări Sponsorizate Nativa (B2B Brand Revenue)</h3>
+            <p class="text-xs sm:text-sm text-zinc-400">Cum partenerii principali ai festivalului pot sponsoriza provocările din aplicație fără reclame intruzive:</p>
+          </div>
+          <span class="inline-block text-[11px] font-grotesk font-bold uppercase px-3 py-1 rounded-full bg-lime/15 text-lime border border-lime/30">
+            New Sponsorship Inventory
+          </span>
+        </div>
+
+        <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
+          <div class="bg-obsidian/80 border border-white/10 rounded-2xl p-4">
+            <div class="text-xs font-grotesk font-extrabold uppercase text-lime">Banca Transilvania</div>
+            <div class="text-sm font-bold text-white mt-1">Instant Top-Up & Cashback</div>
+            <p class="text-xs text-zinc-400 mt-1.5">Notificare prioritară la punctele Fast Sync + 10% cashback la prima alimentare din aplicație.</p>
           </div>
 
-          <div class="glass-card rounded-2xl p-5">
-            <div class="text-xs font-heading font-extrabold uppercase text-coral mb-1">URSUS</div>
-            <div class="font-bold text-white text-sm mb-2">„Cold Beer Radar” & 1+1 Flash</div>
-            <p class="text-xs text-muted leading-relaxed">Redirecționează fluxul de la Mainstage către barurile secundare Ursus prin vouchere instant declanșate de AI.</p>
+          <div class="bg-obsidian/80 border border-white/10 rounded-2xl p-4">
+            <div class="text-xs font-grotesk font-extrabold uppercase text-coral">Ursus</div>
+            <div class="text-sm font-bold text-white mt-1">„Cheers Flash Challenge”</div>
+            <p class="text-xs text-zinc-400 mt-1.5">Fă o poză BP Flash cu gașca în pauza de la Mainstage și primești voucher 1+1 la barul cel mai liber.</p>
           </div>
 
-          <div class="glass-card rounded-2xl p-5">
-            <div class="text-xs font-heading font-extrabold uppercase text-magenta mb-1">COCA-COLA</div>
-            <div class="font-bold text-white text-sm mb-2">Sponsored BP Flash Frame</div>
-            <p class="text-xs text-muted leading-relaxed">Provocare foto sponsorizată în pauza de apus: fanii primesc refresh gratuit, iar brandul obține zeci de mii de postări UGC.</p>
+          <div class="bg-obsidian/80 border border-white/10 rounded-2xl p-4">
+            <div class="text-xs font-grotesk font-extrabold uppercase text-magenta">Coca-Cola</div>
+            <div class="text-sm font-bold text-white mt-1">Vibe Match & Refresh Zone</div>
+            <p class="text-xs text-zinc-400 mt-1.5">Conectează-te cu 2 fani compatibili la Essence Stage și deblochează acces în zona de chill.</p>
           </div>
 
-          <div class="glass-card rounded-2xl p-5">
-            <div class="text-xs font-heading font-extrabold uppercase text-lime mb-1">LIDL</div>
-            <div class="font-bold text-white text-sm mb-2">Smart Energy & Chill Routing</div>
-            <p class="text-xs text-muted leading-relaxed">Alerte personalizate în BP Wrapped cu kilometrii parcurși și vouchere de recuperare pentru zona Lidl din festival.</p>
+          <div class="bg-obsidian/80 border border-white/10 rounded-2xl p-4">
+            <div class="text-xs font-grotesk font-extrabold uppercase text-emerald-400">Lidl</div>
+            <div class="text-sm font-bold text-white mt-1">Morning Energy & BP Wrapped</div>
+            <p class="text-xs text-zinc-400 mt-1.5">Statistici sponsorizate în recap-ul zilnic + vouchere de hidratare înainte de deschiderea porților.</p>
           </div>
         </div>
       </div>
     </div>
   </section>
 
-  <!-- FOOTER -->
-  <footer class="py-12 bg-obsidian">
-    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex flex-col sm:flex-row items-center justify-between gap-4">
-      <div class="font-display font-extrabold text-base uppercase text-white">
-        BEACH, PLEASE! <span class="text-lime">× PULSE AI</span>
+  <!-- ==================== E. FOOTER ==================== -->
+  <footer class="bg-obsidian border-t border-white/10 py-10">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex flex-col sm:flex-row items-center justify-between gap-4 text-center sm:text-left">
+      <div class="flex items-center gap-2.5">
+        <span class="inline-flex items-center justify-center w-7 h-7 rounded-full bg-lime text-obsidian font-display font-extrabold text-xs">BP</span>
+        <span class="font-display font-bold text-sm uppercase tracking-wider">BEACH, PLEASE! × PULSE AI</span>
       </div>
-      <p class="text-xs text-muted text-center sm:text-right">
-        Proiect concept dezvoltat pentru <strong class="text-white">Hackstage AI Hackathon</strong> • Categoria <strong class="text-lime">04. Live & Festivals</strong> • Integrare propusă pentru aplicația Beach, Please!
+      <p class="text-xs text-zinc-400 font-grotesk">
+        Proiect concept dezvoltat pentru <span class="text-white font-semibold">Hackstage AI Hackathon</span> • Categoria <span class="text-lime font-semibold">04. Live & Festivals</span> • Integrare propusă pentru aplicația Beach, Please!
       </p>
     </div>
   </footer>
 
-  <!-- JAVASCRIPT INTERACTIVITY -->
+  <!-- ==================== JAVASCRIPT INTERACTIVITY ==================== -->
   <script>
-    // 1. SYNCHRONIZED EXPLANATION CONTENT FOR RIGHT PANEL
-    const explanations = {
-      liveflow: {
-        badge: 'MODUL 01 • DURING (OPTIMIZARE COZI & TOP-UP)',
-        title: 'Live Flow: Echilibrarea inteligentă a traficului din festival',
-        desc: 'AI-ul analizează în timp real ritmul tranzacțiilor POS și gradul de încărcare al punctelor de validare top-up. Când o zonă depășește 85% capacitate, aplicația trimite automat stimulente personalizate către zonele libere.',
+    // 1. Synchronized Explanatory Content for the Right Panel
+    const tabExplanations = {
+      flow: {
+        badge: 'DURING • OPTIMIZARE FLUXURI & CASHLESS',
+        title: 'Tab 1: Live Flow — Zero cozi la baruri și validare Top-Up',
+        desc: 'AI-ul monitorizează în timp real densitatea tranzacțiilor POS și traficul dintre scenele Mainstage, Essence și Tramvai. Când un punct se blochează, aplicația trimite recompense automate pentru a muta fluxul acolo unde capacitatea este liberă.',
         bullets: [
-          'Rezolvă blocajul confirmării top-up-ului online direcționând fanii spre punctele cu timp de așteptare sub 1 minut.',
-          'Crește vânzările la baruri prin redirecționarea publicului de la Mainstage către barurile secundare cu reduceri flash.',
-          'Apasă „Simulează Alertă Nouă AI” în telefon pentru a vedea recalcularea live a gradului de aglomerare.'
+          'Rezolvă frustrarea validării top-up-ului online direcționând utilizatorii spre punctele cu timp de așteptare sub 1 minut.',
+          'Crește viteza de servire și vânzările totale la baruri cu până la 24% prin micro-reduceri dinamice de 15 minute.',
+          'Apasă butonul „Simulează Alertă Nouă AI” din telefon pentru a testa recalcularea live a gradului de aglomerare.'
         ],
-        metricLabel: 'Impact estimat',
-        metricValue: '-42% timp petrecut la coadă • +24% tranzacții la barurile secundare'
+        metricLabel: 'Impact direct',
+        metricValue: '-65% timp mediu de așteptare în pauzele de la Mainstage'
       },
-      bpflash: {
-        badge: 'MODUL 02 • DURING (EXPERIENȚĂ VIRALĂ & UGC GRATUIT)',
-        title: 'BP Flash: Momente tip BeReal între artiști cu premii instant',
-        desc: 'În pauzele dintre show-uri sau în momentele de maximă energie, aplicația declanșează o notificare surpriză cu cronometru de 2 minute. Participanții își fotografiază gașca pe loc pentru a debloca recompense reale.',
+      flash: {
+        badge: 'DURING • EXPERIENȚĂ VIRALĂ & UGC GRATUIT',
+        title: 'Tab 2: BP Flash — Momentul surpriză tip BeReal între artiști',
+        desc: 'În pauzele de 10–15 minute dintre show-uri, aplicația declanșează o notificare simultană pentru toți participanții. Cei care își fotografiază gașca în 2 minute primesc premii instant, iar festivalul primește mii de poze autentice.',
         bullets: [
-          'Transformă timpii morți dintre concerte în cel mai așteptat moment interactiv al serii.',
-          'Organizatorii primesc gratuit zeci de mii de fotografii reale (UGC) gata de folosit în campanii și aftermovie.',
-          'Watermark-ul oficial Beach, Please! transformă fiecare share pe Instagram Story sau TikTok în reclamă organică.'
+          'Transformă „timpii morți” dintre concerte într-un moment colectiv de energie și distracție pentru gașcă.',
+          'Organizatorii primesc gratuit o arhivă uriașă de conținut UGC real, deja filtrat și pregătit pentru social media.',
+          'Testează acum: apasă „Fă Poza cu Gașca” (sau încarcă o poză reală) pentru a vedea cardul cu watermark și voucherul deblocat.'
         ],
-        metricLabel: 'Impact estimat',
-        metricValue: '105.000+ fotografii UGC gratuite • Expunere organică virală'
+        metricLabel: 'Valoare UGC',
+        metricValue: 'Peste 40.000+ fotografii autentice generate per ediție'
       },
-      vibematch: {
-        badge: 'MODUL 03 • DURING (SOCIAL & COMUNITATE)',
-        title: 'Vibe Match: Conectează participanții cu aceleași gusturi muzicale',
-        desc: 'Pe baza artiștilor salvați în programul personalizat și a zonei în care te afli, aplicația îți recomandă alți fani compatibili din apropiere, transformând festivalul într-o rețea socială vie.',
+      vibe: {
+        badge: 'DURING • COMUNITATE & NETWORKING MUZICAL',
+        title: 'Tab 3: Vibe Match — Găsește oameni cu același gust muzical lângă tine',
+        desc: 'Pe baza artiștilor salvați în lineup și a scenei la care te afli, aplicația îți arată alți participanți compatibili din aceeași zonă (Mainstage, Essence sau Food Court) pentru a extinde gașca în siguranță.',
         bullets: [
-          'Ideal pentru participanții care vin în grupuri mici sau vor să își găsească o gașcă la o anumită scenă.',
-          'Sistem non-intruziv bazat pe „Ping / Salut” activat doar când utilizatorul deschide radarul.',
-          'Crește timpul petrecut în aplicație și interacțiunea între participanți pe durata celor 5 zile.'
+          'Matching bazat strict pe preferințele din lineup-ul Beach, Please! (ex: 96% compatibilitate pe Trap/Rage).',
+          'Funcție rapidă de „Ping / Salut” cu punct de întâlnire prestabilit la zonele luminate ale festivalului.',
+          'Schimbă scena din selectorul din telefon și trimite un Ping profilelor afișate.'
         ],
-        metricLabel: 'Impact estimat',
-        metricValue: '3.4x mai multe interacțiuni zilnice în aplicația oficială'
+        metricLabel: 'Retenție în App',
+        metricValue: '3.4x mai multe sesiuni deschise pe zi în aplicație'
       },
       wrapped: {
-        badge: 'MODUL 04 • AFTER (RETENȚIE & VÂNZĂRI EARLY BIRD)',
-        title: 'BP Wrapped: Recapitulare tip Spotify Wrapped care vinde bilete',
-        desc: 'La finalul festivalului, fiecare participant primește o poveste vizuală personalizată cu statisticile lui din cele 5 zile la Costinești, culminând cu un cod unic de reducere Early Bird pentru ediția următoare.',
+        badge: 'AFTER • MEMORIE EMOȚIONALĂ & VÂNZĂRI EARLY BIRD',
+        title: 'Tab 4: BP Wrapped — Recap-ul tău personalizat la final de festival',
+        desc: 'La 24 de ore după încheierea festivalului, fiecare participant primește propria poveste vizuală tip Spotify Wrapped cu artiștii ascultați, kilometrii parcurși, banii economisiți și pozele BP Flash.',
         bullets: [
-          'Generează un val uriaș de share-uri pe social media imediat după încheierea festivalului.',
-          'Transformă nostalgia și entuziasmul de după concert direct în vânzări Early Bird în primele 48 de ore.',
-          'Poți testa copierea codului unic de reducere direct din ultimul slide al simulatorului.'
+          'Construit special pentru a fi distribuit masiv pe Instagram Stories și TikTok imediat după festival.',
+          'Ultimul slide transformă entuziasmul de după concert în vânzări directe de bilete Early Bird pentru anul viitor.',
+          'Navighează prin cele 4 slide-uri din telefon și testează butonul de copiere a codului de reducere.'
         ],
-        metricLabel: 'Impact estimat',
-        metricValue: '12% conversie directă în bilete Early Bird în primele 48h'
+        metricLabel: 'Conversie After',
+        metricValue: '18% dintre utilizatori cumpără Early Bird în primele 48h'
       }
     };
 
-    function renderExplanation(tabKey) {
-      const data = explanations[tabKey];
-      const panel = document.getElementById('explanation-panel');
-      panel.innerHTML = `
-        <div>
-          <span class="text-xs font-heading font-bold uppercase tracking-widest text-lime">${data.badge}</span>
-          <h3 class="font-display font-extrabold text-2xl sm:text-3xl uppercase text-white mt-2 mb-4">${data.title}</h3>
-          <p class="text-muted text-sm sm:text-base leading-relaxed">${data.desc}</p>
+    // 2. Switch Phone Tabs & Synchronize Right Panel
+    function switchPhoneTab(tabKey) {
+      const panels = ['flow', 'flash', 'vibe', 'wrapped'];
+      panels.forEach(key => {
+        const panel = document.getElementById(`tab-panel-${key}`);
+        const navBtn = document.getElementById(`nav-btn-${key}`);
+        const pillBtn = document.getElementById(`pill-${key}`);
+
+        if (key === tabKey) {
+          panel.classList.remove('hidden');
+          navBtn.classList.add('bg-lime/15', 'text-lime');
+          navBtn.classList.remove('text-zinc-400');
+
+          pillBtn.classList.add('bg-lime', 'text-obsidian');
+          pillBtn.classList.remove('bg-card', 'text-zinc-400', 'border', 'border-white/10');
+        } else {
+          panel.classList.add('hidden');
+          navBtn.classList.remove('bg-lime/15', 'text-lime');
+          navBtn.classList.add('text-zinc-400');
+
+          pillBtn.classList.remove('bg-lime', 'text-obsidian');
+          pillBtn.classList.add('bg-card', 'text-zinc-400', 'border', 'border-white/10');
+        }
+      });
+
+      // Update right explanation card
+      const info = tabExplanations[tabKey];
+      const container = document.getElementById('sync-explanation-card');
+      container.innerHTML = `
+        <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-lime/15 border border-lime/30 text-lime text-xs font-grotesk font-bold uppercase tracking-wider">
+          ${info.badge}
         </div>
-        <ul class="space-y-3">
-          ${data.bullets.map(b => `
-            <li class="flex items-start gap-3 text-sm text-white/90">
-              <span class="w-5 h-5 rounded-full bg-lime/20 text-lime flex items-center justify-center text-xs font-bold shrink-0 mt-0.5">✓</span>
+        <h3 class="font-display font-extrabold text-2xl sm:text-3xl uppercase leading-tight text-white">
+          ${info.title}
+        </h3>
+        <p class="text-zinc-300 text-sm sm:text-base leading-relaxed">
+          ${info.desc}
+        </p>
+        <ul class="space-y-3 pt-1">
+          ${info.bullets.map(b => `
+            <li class="flex items-start gap-3 text-sm text-zinc-300">
+              <span class="w-5 h-5 rounded-full bg-lime text-obsidian font-bold text-xs flex items-center justify-center shrink-0 mt-0.5">✓</span>
               <span>${b}</span>
             </li>
           `).join('')}
         </ul>
-        <div class="pt-5 border-t border-white/10 flex flex-col sm:flex-row sm:items-center justify-between gap-2">
-          <span class="text-xs font-heading font-bold uppercase text-muted">${data.metricLabel}:</span>
-          <span class="text-sm font-heading font-bold text-lime">${data.metricValue}</span>
+        <div class="pt-4 border-t border-white/10 flex flex-col sm:flex-row sm:items-center justify-between gap-2">
+          <span class="text-xs font-grotesk uppercase tracking-wider text-zinc-400">${info.metricLabel}:</span>
+          <span class="text-sm font-grotesk font-bold text-lime">${info.metricValue}</span>
         </div>
       `;
     }
 
-    // 2. SWITCH TABS IN PHONE & SYNC PILLS
-    function switchPhoneTab(tabName) {
-      const tabs = ['liveflow', 'bpflash', 'vibematch', 'wrapped'];
-      tabs.forEach(t => {
-        document.getElementById('tab-' + t).classList.add('hidden');
-        const navBtn = document.getElementById('nav-' + t);
-        navBtn.classList.remove('bg-lime/15', 'text-lime');
-        navBtn.classList.add('text-muted');
-
-        const pillBtn = document.getElementById('pill-' + t);
-        pillBtn.classList.remove('bg-lime', 'text-black');
-        pillBtn.classList.add('bg-card', 'text-muted', 'border', 'border-white/10');
-      });
-
-      document.getElementById('tab-' + tabName).classList.remove('hidden');
-      const activeNav = document.getElementById('nav-' + tabName);
-      activeNav.classList.remove('text-muted');
-      activeNav.classList.add('bg-lime/15', 'text-lime');
-
-      const activePill = document.getElementById('pill-' + tabName);
-      activePill.classList.remove('bg-card', 'text-muted', 'border', 'border-white/10');
-      activePill.classList.add('bg-lime', 'text-black');
-
-      renderExplanation(tabName);
-    }
-
-    // 3. LIVE FLOW: SIMULATE NEW AI ALERT
-    const alertScenarios = [
+    // 3. TAB 1: Live Flow Dynamic Simulator
+    const sampleAlerts = [
       {
-        barMain: 96, barNord: 22, topupA: 91, topupB: 12,
-        alertTitle: '⚡ ALERTĂ AI • FLUX MAINSTAGE',
-        alertText: 'Final de concert la Mainstage! Mergi la <strong>Barul Nord</strong> în următoarele 15 min pentru <strong>20% reducere</strong> automată.',
-        qrTitle: '-20% LA BARUL NORD'
+        tag: '⚡ RECOMANDARE SMART BAR',
+        color: 'lime',
+        text: 'Final de show la Mainstage! Barul Tramvai este liber (19%). Primești <strong>20% reducere</strong> dacă comanzi acolo în următoarele 12 minute.',
+        code: 'TRAMVAI20-VIP',
+        stats: { main: 96, nord: 34, topa: 82, topb: 12 }
       },
       {
-        barMain: 89, barNord: 31, topupA: 94, topupB: 9,
-        alertTitle: '💳 SMART TOP-UP REDIRECT',
-        alertText: 'Punctul Top-Up A este blocat. Validează-ți brățara la <strong>Poarta B</strong> acum (0 min așteptare) și primești <strong>10 LEI bonus</strong>!',
-        qrTitle: '+10 LEI BONUS TOP-UP POARTA B'
+        tag: '💳 INSTANT TOP-UP SYNC',
+        color: 'emerald-400',
+        text: 'Ai încărcat 150 LEI online! Validează brățara la <strong>Punctul Essence Est</strong> în 30 de secunde (0 coadă) și primești un shot gratuit.',
+        code: 'SYNC-FAST-88',
+        stats: { main: 79, nord: 25, topa: 91, topb: 9 }
       },
       {
-        barMain: 92, barNord: 25, topupA: 85, topupB: 18,
-        alertTitle: '🍔 FAST FOOD RADAR',
-        alertText: 'Aglomerație la zona centrală. <strong>Food Court Est</strong> are timp de servire sub 2 minute și <strong>15% reducere</strong> la meniuri!',
-        qrTitle: '-15% FOOD COURT EST'
+        tag: '🍔 FOOD COURT FLOW',
+        color: 'coral',
+        text: 'Aglomerație mare la zona Burgeri Central. Zona <strong>Street Food Sud</strong> are timp de așteptare 2 minute + băutură gratis la meniu.',
+        code: 'FOOD-SUD-FREE',
+        stats: { main: 85, nord: 22, topa: 64, topb: 18 }
       }
     ];
-    let scenarioIndex = 0;
+    let alertIndex = 0;
 
     function simulateNewAlert() {
-      const s = alertScenarios[scenarioIndex % alertScenarios.length];
-      scenarioIndex++;
+      const item = sampleAlerts[alertIndex % sampleAlerts.length];
+      alertIndex++;
 
-      document.getElementById('prog-bar-main').style.width = s.barMain + '%';
-      document.getElementById('label-bar-main').textContent = s.barMain + '% – Aglomerat';
+      // Update progress bars
+      document.getElementById('crowd-main-bar').style.width = item.stats.main + '%';
+      document.getElementById('crowd-main-label').textContent = `${item.stats.main}% • Aglomerat`;
 
-      document.getElementById('prog-bar-nord').style.width = s.barNord + '%';
-      document.getElementById('label-bar-nord').textContent = s.barNord + '% – Liber';
+      document.getElementById('crowd-nord-bar').style.width = item.stats.nord + '%';
+      document.getElementById('crowd-nord-label').textContent = `${item.stats.nord}% • Liber`;
 
-      document.getElementById('prog-topup-a').style.width = s.topupA + '%';
-      document.getElementById('label-topup-a').textContent = s.topupA + '% – Coadă';
+      document.getElementById('crowd-topa-bar').style.width = item.stats.topa + '%';
+      document.getElementById('crowd-topa-label').textContent = `${item.stats.topa}% • Coadă`;
 
-      document.getElementById('prog-topup-b').style.width = s.topupB + '%';
-      document.getElementById('label-topup-b').textContent = s.topupB + '% – Fast Sync';
+      document.getElementById('crowd-topb-bar').style.width = item.stats.topb + '%';
+      document.getElementById('crowd-topb-label').textContent = `${item.stats.topb}% • Fast Sync (<1 min)`;
 
-      const container = document.getElementById('ai-alerts-container');
+      // Inject new alert at the top of the alerts list
+      const alertsList = document.getElementById('ai-alerts-list');
       const newCard = document.createElement('div');
-      newCard.className = 'bg-gradient-to-r from-lime/20 to-card border border-lime rounded-2xl p-3.5 transition-all';
+      newCard.className = 'bg-gradient-to-r from-coral/20 to-card border border-lime rounded-2xl p-3 transition-all';
       newCard.innerHTML = `
         <div class="flex items-center justify-between mb-1">
-          <span class="text-[10px] font-bold uppercase text-lime">${s.alertTitle}</span>
-          <span class="text-[10px] text-lime font-bold">Chiar acum</span>
+          <span class="text-[10px] font-grotesk font-bold uppercase text-lime">${item.tag}</span>
+          <span class="text-[10px] bg-lime text-obsidian font-bold px-1.5 rounded">NOU</span>
         </div>
-        <p class="text-xs text-white leading-snug">${s.alertText}</p>
+        <p class="text-xs text-white leading-snug">${item.text}</p>
+        <div class="mt-2 pt-2 border-t border-white/10 flex items-center justify-between">
+          <span class="text-[10px] font-mono text-lime bg-black/50 px-2 py-0.5 rounded">COD QR: ${item.code}</span>
+          <span class="text-[10px] text-emerald-400 font-semibold">Sincronizat ✓</span>
+        </div>
       `;
-      container.prepend(newCard);
-      if (container.children.length > 3) {
-        container.removeChild(container.lastElementChild);
+      alertsList.prepend(newCard);
+      if (alertsList.children.length > 2) {
+        alertsList.removeChild(alertsList.lastChild);
       }
-
-      const qrBox = document.getElementById('liveflow-qr-box');
-      document.getElementById('liveflow-qr-title').textContent = s.qrTitle;
-      qrBox.classList.remove('hidden');
     }
 
-    // 4. BP FLASH: COUNTDOWN TIMER & CAPTURE DEMO
+    // 4. TAB 2: BP Flash Countdown Timer & Photo Capture
     let flashSeconds = 119; // 01:59
     setInterval(() => {
       if (flashSeconds > 0) {
@@ -897,32 +904,28 @@
       if (timerEl) timerEl.textContent = `${mins}:${secs}`;
     }, 1000);
 
-    function triggerDemoFlashCapture() {
+    function triggerFlashCapture(customImageUrl = null) {
       document.getElementById('flash-capture-box').classList.add('hidden');
-      document.getElementById('flash-result-box').classList.remove('hidden');
-      document.getElementById('flash-uploaded-img').classList.add('hidden');
-      document.getElementById('flash-simulated-art').classList.remove('hidden');
+      const resultBox = document.getElementById('flash-result-box');
+      resultBox.classList.remove('hidden');
 
       const now = new Date();
-      const timeStr = String(now.getHours()).padStart(2, '0') + ':' + String(now.getMinutes()).padStart(2, '0');
-      document.getElementById('flash-capture-time').textContent = timeStr;
+      const timeStr = `${String(now.getHours()).padStart(2, '0')}:${String(now.getMinutes()).padStart(2, '0')} LIVE`;
+      document.getElementById('flash-timestamp').textContent = timeStr;
+
+      if (customImageUrl) {
+        document.getElementById('flash-photo-preview').innerHTML = `
+          <img src="${customImageUrl}" alt="BP Flash Capture" class="w-full h-full object-cover" />
+        `;
+      }
     }
 
     function handleRealPhotoUpload(event) {
       const file = event.target.files[0];
       if (!file) return;
       const reader = new FileReader();
-      reader.onload = function(e) {
-        const imgEl = document.getElementById('flash-uploaded-img');
-        imgEl.src = e.target.result;
-        imgEl.classList.remove('hidden');
-        document.getElementById('flash-simulated-art').classList.add('hidden');
-        document.getElementById('flash-capture-box').classList.add('hidden');
-        document.getElementById('flash-result-box').classList.remove('hidden');
-
-        const now = new Date();
-        const timeStr = String(now.getHours()).padStart(2, '0') + ':' + String(now.getMinutes()).padStart(2, '0');
-        document.getElementById('flash-capture-time').textContent = timeStr;
+      reader.onload = function (e) {
+        triggerFlashCapture(e.target.result);
       };
       reader.readAsDataURL(file);
     }
@@ -932,42 +935,55 @@
       document.getElementById('flash-capture-box').classList.remove('hidden');
     }
 
-    // 5. VIBE MATCH: ZONE FILTERING & PING INTERACTION
-    const vibeUsersByZone = {
+    function shareFlashSocial() {
+      const btn = document.getElementById('share-flash-btn');
+      btn.textContent = '✓ Pregătit pentru IG Story & TikTok!';
+      btn.classList.add('bg-lime');
+      setTimeout(() => {
+        btn.textContent = 'Share pe IG Story / TikTok';
+        btn.classList.remove('bg-lime');
+      }, 2500);
+    }
+
+    // 5. TAB 3: Vibe Match Profiles
+    const vibeData = {
       mainstage: [
-        { name: 'Andrei M., 21', match: '96% Match', artists: 'Yeat, Playboi Carti, Lil Uzi Vert', dist: '40m de tine • Lângă turnul sunet' },
-        { name: 'Bianca & Gașca (3)', match: '93% Match', artists: 'Don Toliver, Future, Travis Scott', dist: '65m de tine • Zona Stânga' },
-        { name: 'Radu T., 22', match: '89% Match', artists: 'Ken Carson, Ski Mask, Swae Lee', dist: '90m de tine • Golden Circle' }
+        { name: 'Andrei M., 21', match: '97% Match', artists: 'Travis Scott, Playboi Carti, Azteca', spot: 'Lângă Turnul Sunet Stânga' },
+        { name: 'Elena D., 20', match: '94% Match', artists: 'Don Toliver, Ken Carson, Rava', spot: 'Zona VIP Deck Mainstage' },
+        { name: 'Vlad & Gașca (3)', match: '91% Match', artists: 'Future, Yeat, Oscar', spot: 'Barul Central Mainstage' }
       ],
       essence: [
-        { name: 'Elena S., 20', match: '95% Match', artists: 'Tyla, Central Cee, Swae Lee', dist: '30m de tine • Fața scenei Essence' },
-        { name: 'Vlad & Alex, 21', match: '91% Match', artists: 'Quavo, Don Toliver, Nemzzz', dist: '50m de tine • Bar Essence' },
-        { name: 'Mara D., 19', match: '88% Match', artists: 'Tyla, Lil Uzi Vert, Ice Spice', dist: '75m de tine • Lounge' }
+        { name: 'Mara S., 22', match: '96% Match', artists: 'Central Cee, Dave, Deliric', spot: 'Essence Stage Front' },
+        { name: 'Radu P., 23', match: '92% Match', artists: 'Skepta, Nane, Ian', spot: 'Essence Chill Hammocks' },
+        { name: 'Ioana C., 20', match: '89% Match', artists: 'Burna Boy, Killa Fonic', spot: 'Essence Bar Est' }
       ],
-      foodcourt: [
-        { name: 'Cristi P., 22', match: '94% Match', artists: 'Future, 21 Savage, Yeat', dist: '20m de tine • Mesele Nord' },
-        { name: 'Ioana & Teo, 20', match: '90% Match', artists: 'Lil Uzi Vert, Tyla, Quavo', dist: '35m de tine • Zona Burgers' },
-        { name: 'Mihai V., 23', match: '87% Match', artists: 'Playboi Carti, Sheck Wes, Yeat', dist: '55m de tine • Chill Beanbags' }
+      food: [
+        { name: 'Cristi T., 22', match: '95% Match', artists: 'Ice Spice, Wiz Khalifa, AlbertNBN', spot: 'Mesele Street Food Nord' },
+        { name: 'Diana L., 21', match: '93% Match', artists: '21 Savage, Metro Boomin', spot: 'Zona Reîncărcare Telefoane' },
+        { name: 'Alex & Teo', match: '90% Match', artists: 'Lil Uzi Vert, Amuly', spot: 'Lângă Roata Panoramică' }
       ]
     };
 
-    function findCompatibleUsers() {
-      const zone = document.getElementById('vibematch-zone').value;
-      const users = vibeUsersByZone[zone];
-      const list = document.getElementById('vibematch-list');
+    function renderVibeMatches(shuffled = false) {
+      const zone = document.getElementById('vibe-zone-select').value;
+      let list = [...vibeData[zone]];
+      if (shuffled) {
+        list.sort(() => Math.random() - 0.5);
+      }
 
-      list.innerHTML = users.map((u, idx) => `
-        <div class="bg-card border border-white/10 rounded-2xl p-3.5 flex items-center justify-between gap-2">
-          <div>
+      const container = document.getElementById('vibe-profiles-list');
+      container.innerHTML = list.map((person, idx) => `
+        <div class="bg-card border border-white/10 rounded-2xl p-3 flex items-center justify-between gap-2">
+          <div class="min-w-0">
             <div class="flex items-center gap-2">
-              <span class="font-bold text-xs text-white">${u.name}</span>
-              <span class="text-[10px] font-extrabold px-2 py-0.5 rounded-full bg-lime/20 text-lime">${u.match}</span>
+              <span class="text-xs font-bold text-white truncate">${person.name}</span>
+              <span class="text-[10px] font-grotesk font-extrabold bg-lime/20 text-lime px-2 py-0.5 rounded-full shrink-0">${person.match}</span>
             </div>
-            <div class="text-[11px] text-white/80 mt-1">🎵 ${u.artists}</div>
-            <div class="text-[10px] text-muted mt-0.5">📍 ${u.dist}</div>
+            <div class="text-[10px] text-zinc-300 truncate mt-1">🎵 ${person.artists}</div>
+            <div class="text-[10px] text-zinc-500 truncate mt-0.5">📍 ${person.spot}</div>
           </div>
-          <button onclick="sendVibePing(this)" class="shrink-0 px-3 py-2 rounded-full bg-white/10 hover:bg-lime hover:text-black text-white font-heading font-bold text-[10px] uppercase transition cursor-pointer">
-            Trimite Ping
+          <button onclick="sendVibePing(this)" class="shrink-0 px-3 py-1.5 rounded-full bg-white/10 hover:bg-lime hover:text-obsidian text-white font-grotesk font-bold text-[10px] uppercase transition-all cursor-pointer">
+            Ping / Salut
           </button>
         </div>
       `).join('');
@@ -976,136 +992,137 @@
     function sendVibePing(btn) {
       btn.textContent = 'Ping Trimis ✓';
       btn.classList.remove('bg-white/10', 'text-white');
-      btn.classList.add('bg-lime', 'text-black');
-      btn.disabled = true;
+      btn.classList.add('bg-emerald-500', 'text-obsidian');
     }
 
-    // 6. BP WRAPPED: 4 INTERACTIVE SLIDES + CLIPBOARD COPY
+    // 6. TAB 4: BP Wrapped 4-Slide Experience & Safe Clipboard Copy
+    let currentWrappedSlide = 0;
     const wrappedSlides = [
       {
-        tag: 'PREZENȚĂ & MUZICĂ',
-        big: '5 ZILE LA NIBIRU',
+        tag: 'SLIDE 1 • PREZENȚĂ RECORD',
+        bigStat: '5 ZILE LA NIBIRU',
         highlight: '23 ARTIȘTI VĂZUȚI LIVE',
-        sub: 'Ai stat în primul val la Mainstage și ai prins toate show-urile headlinerilor tăi favoriți.'
+        desc: 'Ai fost în primul rând la Mainstage și ai bifat 94% din artiștii tăi favoriți salvați înainte de festival.'
       },
       {
-        tag: 'ENERGIE & AMINTIRI',
-        big: '48,5 KM PARCURȘI',
+        tag: 'SLIDE 2 • ENERGIE & MOMENTE',
+        bigStat: '48,5 KM PARCURȘI',
         highlight: '9 MOMENTE BP FLASH CAPTURATE',
-        sub: 'Ai fost printre cei mai activi participanți din festival, cu 9 poze autentice salvate în arhivă.'
+        desc: 'Gașca ta a apărut de 2 ori pe ecranele principale ale festivalului prin provocările BP Flash!'
       },
       {
-        tag: 'SMART SAVINGS',
-        big: '135 LEI ECONOMISIȚI',
-        highlight: 'PRIN ALERTELE LIVE FLOW',
-        sub: 'Ai evitat 4 cozi majore la baruri și ai folosit voucherele dinamice în timp real.'
+        tag: 'SLIDE 3 • SMART FESTIVAL HACKER',
+        bigStat: '135 LEI ECONOMISIȚI',
+        highlight: 'ZERO MINUTE LA COADĂ',
+        desc: 'Ai folosit 6 alerte inteligente Live Flow la barurile secundare și validarea Fast Sync la Poarta B.'
       },
       {
-        tag: 'TOP 5% FANI BEACH, PLEASE!',
-        big: '25% REDUCERE EARLY BIRD',
-        highlight: 'PENTRU EDIȚIA URMĂTOARE',
-        sub: 'Deblochează acum abonamentul tău cu codul exclusiv generat pentru tine:',
+        tag: 'SLIDE 4 • TOP 5% FANI BEACH, PLEASE!',
+        bigStat: '25% REDUCERE EARLY BIRD',
+        highlight: 'EDIȚIA URMĂTOARE TE AȘTEAPTĂ',
+        desc: 'Deblochează acum abonamentul tău pentru ediția viitoare înainte de punerea în vânzare generală.',
         isFinal: true
       }
     ];
-    let currentWrappedIdx = 0;
 
     function renderWrappedSlide() {
-      const slide = wrappedSlides[currentWrappedIdx];
-      document.getElementById('wrapped-step-label').textContent = `${currentWrappedIdx + 1} / 4`;
+      const slide = wrappedSlides[currentWrappedSlide];
+      document.getElementById('wrapped-step-indicator').textContent = `Slide ${currentWrappedSlide + 1} / 4`;
 
       for (let i = 0; i < 4; i++) {
-        const bar = document.getElementById('wrap-bar-' + i);
-        if (i <= currentWrappedIdx) {
-          bar.classList.remove('bg-white/20');
+        const bar = document.getElementById(`wrap-bar-${i}`);
+        if (i <= currentWrappedSlide) {
           bar.classList.add('bg-lime');
+          bar.classList.remove('bg-white/20');
         } else {
           bar.classList.remove('bg-lime');
           bar.classList.add('bg-white/20');
         }
       }
 
-      const contentEl = document.getElementById('wrapped-slide-content');
-      let finalHtml = '';
-      if (slide.isFinal) {
-        finalHtml = `
-          <div class="mt-4 bg-black/80 border border-lime rounded-2xl p-3 text-center">
-            <div class="text-[10px] text-muted uppercase font-bold">COD UNIC EARLY BIRD</div>
-            <div id="early-bird-code" class="font-display font-extrabold text-lg text-lime tracking-wider my-1">BP27-FLASH-942</div>
-            <button onclick="copyEarlyBirdCode()" id="copy-code-btn" class="w-full py-2 rounded-full bg-lime text-black font-heading font-bold text-xs uppercase hover:brightness-110 transition cursor-pointer">
-              📋 Copiază Codul
-            </button>
-            <div id="copy-feedback" class="hidden text-[11px] font-bold text-lime mt-1.5">
-              Cod copiat! Pregătit pentru checkout ✓
+      const card = document.getElementById('wrapped-slide-card');
+      card.innerHTML = `
+        <div>
+          <span class="text-[10px] font-grotesk font-extrabold uppercase tracking-widest text-lime">${slide.tag}</span>
+          <h4 class="font-display font-extrabold text-2xl uppercase text-white mt-3 leading-tight">${slide.bigStat}</h4>
+          <div class="inline-block mt-1.5 px-2.5 py-1 rounded-lg bg-coral/20 border border-coral/40 text-coral font-grotesk font-bold text-xs uppercase">
+            ${slide.highlight}
+          </div>
+          <p class="text-xs text-zinc-300 mt-3 leading-relaxed">${slide.desc}</p>
+        </div>
+
+        ${slide.isFinal ? `
+          <div class="mt-4 pt-3 border-t border-white/15 space-y-2">
+            <div class="flex items-center justify-between bg-black/70 border border-lime/50 rounded-xl px-3 py-2">
+              <span id="early-bird-code" class="font-mono font-bold text-sm text-lime tracking-wider">BP27-FLASH-942</span>
+              <button onclick="copyEarlyBirdCode()" id="copy-code-btn" class="px-3 py-1 rounded-full bg-lime text-obsidian font-grotesk font-bold text-[10px] uppercase hover:bg-[#d3ee00] cursor-pointer">
+                Copiază Codul
+              </button>
+            </div>
+            <div id="copy-feedback" class="hidden text-[10px] text-emerald-400 font-semibold text-center">
+              ✓ Cod copiat! Pregătit pentru checkout
             </div>
           </div>
-        `;
-      }
-
-      contentEl.innerHTML = `
-        <div class="text-[10px] font-heading font-bold uppercase tracking-widest text-coral mb-1">${slide.tag}</div>
-        <div class="font-display font-extrabold text-2xl text-white uppercase leading-tight">${slide.big}</div>
-        <div class="font-heading font-bold text-base text-lime uppercase mt-1 mb-3">${slide.highlight}</div>
-        <p class="text-xs text-white/80 leading-relaxed">${slide.sub}</p>
-        ${finalHtml}
+        ` : `
+          <div class="mt-4 pt-3 border-t border-white/10 flex items-center justify-between text-[10px] text-zinc-400 font-grotesk uppercase">
+            <span>BEACH, PLEASE! WRAPPED</span>
+            <span class="text-lime font-bold">@NIBIRU</span>
+          </div>
+        `}
       `;
 
       const nextBtn = document.getElementById('wrapped-next-btn');
-      nextBtn.textContent = currentWrappedIdx === 3 ? 'Reia Wrapped ↻' : 'Următorul Slide →';
+      nextBtn.textContent = currentWrappedSlide === 3 ? 'Reia Wrapped ↻' : 'Următorul Slide →';
     }
 
     function nextWrappedSlide() {
-      currentWrappedIdx = (currentWrappedIdx + 1) % 4;
+      currentWrappedSlide = (currentWrappedSlide + 1) % 4;
       renderWrappedSlide();
     }
 
     function prevWrappedSlide() {
-      currentWrappedIdx = (currentWrappedIdx - 1 + 4) % 4;
+      currentWrappedSlide = (currentWrappedSlide - 1 + 4) % 4;
       renderWrappedSlide();
     }
 
     function copyEarlyBirdCode() {
       const code = 'BP27-FLASH-942';
-      if (navigator.clipboard && navigator.clipboard.writeText) {
-        navigator.clipboard.writeText(code).catch(() => {});
-      } else {
-        const tempInput = document.createElement('input');
-        tempInput.value = code;
-        document.body.appendChild(tempInput);
-        tempInput.select();
-        document.execCommand('copy');
-        document.body.removeChild(tempInput);
-      }
-      document.getElementById('copy-feedback').classList.remove('hidden');
-      document.getElementById('copy-code-btn').textContent = '✓ Cod Copiat';
+      // Safe clipboard copy compatible with iFrame & modern browsers
+      const tempInput = document.createElement('input');
+      tempInput.value = code;
+      document.body.appendChild(tempInput);
+      tempInput.select();
+      document.execCommand('copy');
+      document.body.removeChild(tempInput);
+
+      const feedback = document.getElementById('copy-feedback');
+      const btn = document.getElementById('copy-code-btn');
+      if (feedback) feedback.classList.remove('hidden');
+      if (btn) btn.textContent = 'Copiat ✓';
     }
 
-    // 7. B2B SLIDER CALCULATIONS
-    function updateB2BMetrics(val) {
-      const participants = parseInt(val, 10);
-      document.getElementById('slider-val-display').textContent = participants.toLocaleString('ro-RO');
+    // 7. Section 3: B2B Organizer Impact Calculator
+    function updateB2BCalculator(attendeesVal) {
+      const attendees = parseInt(attendeesVal, 10);
+      document.getElementById('b2b-attendees-display').textContent = attendees.toLocaleString('ro-RO');
 
-      // 35% active users * 2 captures = 0.70 UGC items per participant
-      const ugcCount = Math.round(participants * 0.70);
-      // +24% extra bar turnover (~3.6 EUR extra per participant)
-      const extraBarEur = Math.round(participants * 3.6);
-      // Earned media value (~2.1 EUR per participant)
-      const mediaEur = Math.round(participants * 2.1);
-      // 12% direct Early Bird conversions
-      const earlyBirdTickets = Math.round(participants * 0.12);
+      const ugcCount = Math.round(attendees * 0.35);
+      const extraBarRevenue = Math.round(attendees * 3.6); // ~3.6 EUR incremental spend/attendee via queue reduction
+      const organicMediaValue = Math.round(ugcCount * 4.5); // ~4.5 EUR earned media value per shared UGC asset
+      const earlyBirdTickets = Math.round(attendees * 0.18); // 18% conversion from BP Wrapped
 
       document.getElementById('kpi-ugc').textContent = ugcCount.toLocaleString('ro-RO');
-      document.getElementById('kpi-bars').textContent = '+€' + extraBarEur.toLocaleString('ro-RO');
-      document.getElementById('kpi-media').textContent = '€' + mediaEur.toLocaleString('ro-RO');
-      document.getElementById('kpi-earlybird').textContent = earlyBirdTickets.toLocaleString('ro-RO');
+      document.getElementById('kpi-bar-revenue').textContent = '+' + extraBarRevenue.toLocaleString('ro-RO') + ' €';
+      document.getElementById('kpi-media-value').textContent = organicMediaValue.toLocaleString('ro-RO') + ' €';
+      document.getElementById('kpi-early-bird').textContent = earlyBirdTickets.toLocaleString('ro-RO');
     }
 
-    // INITIALIZE DEFAULT STATE ON PAGE LOAD
-    document.addEventListener('DOMContentLoaded', () => {
-      renderExplanation('liveflow');
-      findCompatibleUsers();
+    // Initialize default views on page load
+    window.addEventListener('DOMContentLoaded', () => {
+      switchPhoneTab('flow');
+      renderVibeMatches();
       renderWrappedSlide();
-      updateB2BMetrics(150000);
+      updateB2BCalculator(120000);
     });
   </script>
 </body>
